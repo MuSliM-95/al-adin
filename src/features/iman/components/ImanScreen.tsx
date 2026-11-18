@@ -14,6 +14,10 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MosqueIllustration } from '@/shared/hooks/image-hook';
+import { useContent } from '@/shared/api/useContent';
+import ContentState from '@/shared/components/ContentState';
+import { useComingSoon } from '@/shared/components/ComingSoonToast';
+import { useT } from '@/shared/i18n';
 import { COLORS } from '@/shared/styles/style';
 import Svg, {
 	Circle,
@@ -21,43 +25,6 @@ import Svg, {
 	Path,
 } from 'react-native-svg';
 
-
-// --------------------------------------------------
-// DATA
-// --------------------------------------------------
-
-const IMAN_PILLARS = [
-	{
-		number: 1,
-		title: 'Вера в Аллаха',
-		slug: 'allah',
-	},
-	{
-		number: 2,
-		title: 'Вера в ангелов',
-		slug: 'angels',
-	},
-	{
-		number: 3,
-		title: 'Вера в Писания',
-		slug: 'books',
-	},
-	{
-		number: 4,
-		title: 'Вера в посланников',
-		slug: 'messengers',
-	},
-	{
-		number: 5,
-		title: 'Вера в предопределение',
-		slug: 'destiny',
-	},
-	{
-		number: 6,
-		title: 'Вера в Судный день',
-		slug: 'last-day',
-	},
-];
 
 // --------------------------------------------------
 // ORNAMENT
@@ -167,6 +134,18 @@ function PillarRow({
 export default function ImanScreen() {
 	const router = useRouter();
 	const insets = useSafeAreaInsets();
+	const t = useT();
+	const showComingSoon = useComingSoon();
+	const { data, loading, error, reload } = useContent(
+		async (api, lang) => {
+			const [section, pillars] = await Promise.all([
+				api.getSection('iman', lang),
+				api.getSections('iman', lang),
+			]);
+			return { section, pillars };
+		},
+		[]
+	);
 
 	return (
 		<View style={styles.root}>
@@ -209,7 +188,7 @@ export default function ImanScreen() {
 						<GoldOrnament width={125} />
 
 						<Text style={styles.navigationTitle}>
-							Иман
+							{t('iman.title')}
 						</Text>
 					</View>
 
@@ -227,54 +206,59 @@ export default function ImanScreen() {
 
 							<View style={styles.headerText}>
 								<Text style={styles.headerTitle}>
-									Иман
+									{t('iman.title')}
 								</Text>
 
 								<Text style={styles.headerSubtitle}>
-									Вера в сердце, в словах
-									{'\n'}
-									и в делах.
+									{t('iman.headerSubtitle')}
 								</Text>
 							</View>
 						</View>
 
 						<View style={styles.separator} />
 
-						{/* Описание */}
-						<Text style={styles.description}>
-							Иман — это вера в Аллаха, Его ангелов,
-							Писания, посланников, Судный день
-							и предопределение. Это основа всей
-							жизни мусульманина.
-						</Text>
+						{data ? (
+							<>
+								{/* Описание */}
+								<Text style={styles.description}>
+									{data.section?.description}
+								</Text>
 
-						<View style={styles.separator} />
+								<View style={styles.separator} />
 
-						{/* Шесть основ */}
-						<Text style={styles.sectionTitle}>
-							Основные аспекты имана
-						</Text>
+								{/* Шесть основ */}
+								<Text style={styles.sectionTitle}>
+									{t('iman.sectionTitle')}
+								</Text>
 
-						<View style={styles.pillars}>
-							{IMAN_PILLARS.map((pillar) => (
-								<PillarRow
-									key={pillar.number}
-									number={pillar.number}
-									title={pillar.title}
-									onPress={() =>
-										router.push(
-											`/iman/${pillar.slug}` as any
-										)
-									}
-								/>
-							))}
-						</View>
+								<View style={styles.pillars}>
+									{data.pillars.map((pillar) => (
+										<PillarRow
+											key={pillar.id}
+											number={pillar.order}
+											title={pillar.title}
+											onPress={() =>
+												router.push({
+													pathname: '/iman/[id]',
+													params: { id: pillar.id },
+												})
+											}
+										/>
+									))}
+								</View>
+							</>
+						) : (
+							<ContentState
+								loading={loading}
+								error={error}
+								onRetry={reload}
+								color={COLORS.darkText}
+							/>
+						)}
 
 						{/* Видеоуроки */}
 						<Pressable
-							onPress={() =>
-								router.push('/iman/videos' as any)
-							}
+							onPress={showComingSoon}
 							style={({ pressed }) => [
 								styles.videoButton,
 								pressed && styles.pressed,
@@ -290,11 +274,11 @@ export default function ImanScreen() {
 
 							<View style={styles.videoText}>
 								<Text style={styles.videoTitle}>
-									Видео-уроки
+									{t('iman.videoTitle')}
 								</Text>
 
 								<Text style={styles.videoSubtitle}>
-									Краткие объяснения по каждой теме
+									{t('iman.videoSubtitle')}
 								</Text>
 							</View>
 

@@ -14,6 +14,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useContent } from '@/shared/api/useContent';
+import ContentState from '@/shared/components/ContentState';
+import { useT } from '@/shared/i18n';
+
 import { COLORS } from '../../../shared/styles/style';
 import CornerRow from './CornerRow';
 import GoldenDivider from './GoldenDivider';
@@ -22,26 +26,20 @@ import MosqueHero from './MosqueHero';
 
 
 
-const SECTIONS = [
-  {
-    title: 'Иман',
-    subtitle: 'Основы веры',
-    icon: 'mosque' as const,
-    route: '/iman',
-  },
-  {
-    title: 'Ислам',
-    subtitle: 'Поклонение и обязанности',
-    icon: 'cube' as const,
-    route: '/islam',
-  },
-  {
-    title: 'Ихсан',
-    subtitle: 'Искренность и духовность',
-    icon: 'heart' as const,
-    route: '/ihsan',
-  },
-];
+// Маршруты экранов разделов. Разделы с другим id пока не показываем.
+const SECTION_ROUTES = {
+  iman: '/iman',
+  islam: '/islam',
+  ihsan: '/ihsan',
+} as const;
+
+type SectionId = keyof typeof SECTION_ROUTES;
+
+function isSectionId(id: string): id is SectionId {
+  return id in SECTION_ROUTES;
+}
+
+type MaterialIconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
 // --------------------------------------------------
 // HOME MAIN
@@ -55,9 +53,11 @@ export default function HomeMain() {
   const contentWidth = Math.min(width - 36, 440);
   const heroHeight = 300;
 
-  const navigate = (route: string) => {
-    router.push(route as any);
-  };
+  const t = useT();
+  const { data: sections, loading, error, reload } = useContent(
+    (api, lang) => api.getSections(null, lang),
+    []
+  );
 
   return (
     <View style={styles.root}>
@@ -110,7 +110,7 @@ export default function HomeMain() {
 
         {/* Название */}
         <Text style={styles.appTitle}>
-          Ильм Ад-Дин
+          {t('home.appTitle')}
         </Text>
 
         {/* Центральный золотой орнамент */}
@@ -123,15 +123,13 @@ export default function HomeMain() {
         {/* Шахада */}
         <View style={styles.shahadaContainer}>
           <Text style={styles.shahada}>
-            لَا إِلَٰهَ إِلَّا اللَّهُ
-            {'\n'}
-            مُحَمَّدٌ رَسُولُ اللَّهِ
+            {t('home.shahada')}
           </Text>
         </View>
 
         {/* Что такое ислам */}
         <Pressable
-          onPress={() => navigate('/islam-intro')}
+          onPress={() => router.push('/islam-intro')}
           style={({ pressed }) => [
             styles.introCard,
             pressed && styles.pressed,
@@ -147,11 +145,11 @@ export default function HomeMain() {
 
           <View style={styles.introContent}>
             <Text style={styles.introTitle}>
-              Что такое ислам?
+              {t('home.introTitle')}
             </Text>
 
             <Text style={styles.introSubtitle}>
-              Знакомство с основами ислама
+              {t('home.introSubtitle')}
             </Text>
           </View>
 
@@ -164,30 +162,41 @@ export default function HomeMain() {
 
         {/* Иман / Ислам / Ихсан */}
         <View style={styles.sections}>
-          {SECTIONS.map((section) => (
-            <Pressable
-              key={section.title}
-              onPress={() => navigate(section.route)}
-              style={({ pressed }) => [
-                styles.sectionCard,
-                pressed && styles.pressed,
-              ]}
-            >
-              <MaterialCommunityIcons
-                name={section.icon}
-                size={37}
-                color={COLORS.darkText}
-              />
+          {sections ? (
+            sections
+              .filter((section) => isSectionId(section.id))
+              .map((section) => (
+                <Pressable
+                  key={section.id}
+                  onPress={() => router.push(SECTION_ROUTES[section.id as SectionId])}
+                  style={({ pressed }) => [
+                    styles.sectionCard,
+                    pressed && styles.pressed,
+                  ]}
+                >
+                  <MaterialCommunityIcons
+                    name={(section.icon ?? 'mosque') as MaterialIconName}
+                    size={37}
+                    color={COLORS.darkText}
+                  />
 
-              <Text style={styles.sectionTitle}>
-                {section.title}
-              </Text>
+                  <Text style={styles.sectionTitle}>
+                    {section.title}
+                  </Text>
 
-              <Text style={styles.sectionSubtitle}>
-                {section.subtitle}
-              </Text>
-            </Pressable>
-          ))}
+                  <Text style={styles.sectionSubtitle}>
+                    {section.subtitle}
+                  </Text>
+                </Pressable>
+              ))
+          ) : (
+            <ContentState
+              loading={loading}
+              error={error}
+              onRetry={reload}
+              color={COLORS.cream}
+            />
+          )}
         </View>
 
         {/* Задать вопрос — действие пока не подключено */}
@@ -202,11 +211,11 @@ export default function HomeMain() {
 
           <View style={styles.questionContent}>
             <Text style={styles.questionTitle}>
-              Задать вопрос
+              {t('home.askTitle')}
             </Text>
 
             <Text style={styles.questionSubtitle}>
-              Получить ответ от специалиста
+              {t('home.askSubtitle')}
             </Text>
           </View>
 

@@ -11,6 +11,8 @@ import {
 
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+
+type MaterialIconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -20,56 +22,13 @@ import Svg, {
 	Path,
 	Line,
 } from 'react-native-svg';
+import type { Section } from '@/shared/api';
+import { useContent } from '@/shared/api/useContent';
+import ContentState from '@/shared/components/ContentState';
+import { useComingSoon } from '@/shared/components/ComingSoonToast';
 import { MosqueIllustration } from '@/shared/hooks/image-hook';
-
-// ---------------------------------------------
-// COLORS
-// ---------------------------------------------
-
-const COLORS = {
-	background: '#032F22',
-	backgroundDark: '#02271D',
-	green: '#073E2C',
-	greenLight: '#0B563D',
-	cream: '#F6EEDB',
-	creamLight: '#FFF9EB',
-	gold: '#C9A24D',
-	goldLight: '#E7CE94',
-	text: '#15382B',
-	muted: '#526459',
-};
-
-// ---------------------------------------------
-// DATA
-// ---------------------------------------------
-
-const TOPICS = [
-	{
-		id: 'meaning',
-		title: 'Понятие ихсана',
-		icon: 'heart' as const,
-		route: '/ihsan/meaning',
-	},
-	{
-		id: 'practice',
-		title: 'Практика ихсана\nв повседневной жизни',
-		icon: 'sprout' as const,
-		route: '/ihsan/practice',
-	},
-	{
-		id: 'sincerity',
-		title: 'Сердце и искренность',
-		icon: 'check-decagram' as const,
-		route: '/ihsan/sincerity',
-	},
-	{
-		id: 'tasawwuf',
-		title: 'Тасаввуф (Суфизм)',
-		subtitle: 'В разработке',
-		icon: 'mosque' as const,
-		disabled: true,
-	},
-];
+import { useT } from '@/shared/i18n';
+import { PANEL_COLORS as COLORS } from '@/shared/styles/style';
 
 // ---------------------------------------------
 // GOLD ORNAMENT
@@ -162,56 +121,40 @@ function GoldOrnament({
 // TOPIC ROW
 // ---------------------------------------------
 
-type Topic = (typeof TOPICS)[number];
-
 function TopicRow({
 	topic,
 	onPress,
 }: {
-	topic: Topic;
+	topic: Section;
 	onPress: () => void;
 }) {
-	const disabled = topic.disabled === true;
-
 	return (
 		<Pressable
-			disabled={disabled}
 			onPress={onPress}
 			style={({ pressed }) => [
 				styles.topicRow,
-				disabled && styles.topicDisabled,
-				pressed && !disabled && styles.pressed,
+				pressed && styles.pressed,
 			]}
 		>
 			<View style={styles.topicIcon}>
 				<MaterialCommunityIcons
-					name={topic.icon}
+					name={(topic.icon ?? 'heart') as MaterialIconName}
 					size={30}
-					color={disabled ? '#99988B' : COLORS.green}
+					color={COLORS.green}
 				/>
 			</View>
 
 			<View style={styles.topicContent}>
-				<Text
-					style={[
-						styles.topicTitle,
-						disabled && styles.topicTitleDisabled,
-					]}
-				>
+				<Text style={styles.topicTitle}>
 					{topic.title}
 				</Text>
 
-				{topic.subtitle && (
-					<Text style={styles.topicSubtitle}>
-						{topic.subtitle}
-					</Text>
-				)}
 			</View>
 
 			<Ionicons
 				name="chevron-forward"
 				size={20}
-				color={disabled ? '#B2A88E' : '#B58B37'}
+				color="#B58B37"
 			/>
 		</Pressable>
 	);
@@ -224,6 +167,18 @@ function TopicRow({
 export default function IhsanScreen() {
 	const router = useRouter();
 	const insets = useSafeAreaInsets();
+	const t = useT();
+	const showComingSoon = useComingSoon();
+	const { data, loading, error, reload } = useContent(
+		async (api, lang) => {
+			const [section, topics] = await Promise.all([
+				api.getSection('ihsan', lang),
+				api.getSections('ihsan', lang),
+			]);
+			return { section, topics };
+		},
+		[]
+	);
 
 	return (
 		<View style={styles.root}>
@@ -266,7 +221,7 @@ export default function IhsanScreen() {
 						<GoldOrnament width={125} />
 
 						<Text style={styles.navigationTitle}>
-							Ихсан
+							{t('ihsan.title')}
 						</Text>
 					</View>
 
@@ -283,53 +238,54 @@ export default function IhsanScreen() {
 
 							<View style={styles.headerText}>
 								<Text style={styles.headerTitle}>
-									Ихсан
+									{t('ihsan.title')}
 								</Text>
 
 								<Text style={styles.headerSubtitle}>
-									Искреннее поклонение
-									{'\n'}
-									Аллаху.
+									{t('ihsan.headerSubtitle')}
 								</Text>
 							</View>
 						</View>
 
 						<View style={styles.separator} />
 
-						{/* Описание */}
-						<Text style={styles.description}>
-							Ихсан — это поклоняться Аллаху так,
-							как будто ты видишь Его. Это наивысшая
-							степень веры, когда все дела совершаются
-							искренне и с любовью к Нему.
-						</Text>
+						{data ? (
+							<>
+								{/* Описание */}
+								<Text style={styles.description}>
+									{data.section?.description}
+								</Text>
 
-						<View style={styles.separator} />
+								<View style={styles.separator} />
 
-						{/* Темы */}
-						<Text style={styles.sectionTitle}>
-							Темы
-						</Text>
+								{/* Темы */}
+								<Text style={styles.sectionTitle}>
+									{t('ihsan.sectionTitle')}
+								</Text>
 
-						<View style={styles.topics}>
-							{TOPICS.map((topic) => (
-								<TopicRow
-									key={topic.id}
-									topic={topic}
-									onPress={() => {
-										if (topic.route) {
-											router.push(topic.route as any);
-										}
-									}}
-								/>
-							))}
-						</View>
+								<View style={styles.topics}>
+									{data.topics.map((topic) => (
+										<TopicRow
+											key={topic.id}
+											topic={topic}
+											// Экранов тем пока нет: показываем тост, без перехода.
+											onPress={showComingSoon}
+										/>
+									))}
+								</View>
+							</>
+						) : (
+							<ContentState
+								loading={loading}
+								error={error}
+								onRetry={reload}
+								color={COLORS.text}
+							/>
+						)}
 
 						{/* Видеоуроки */}
 						<Pressable
-							onPress={() =>
-								router.push('/ihsan/videos' as any)
-							}
+							onPress={showComingSoon}
 							style={({ pressed }) => [
 								styles.videoButton,
 								pressed && styles.pressed,
@@ -345,11 +301,11 @@ export default function IhsanScreen() {
 
 							<View style={styles.videoText}>
 								<Text style={styles.videoTitle}>
-									Видео-уроки
+									{t('ihsan.videoTitle')}
 								</Text>
 
 								<Text style={styles.videoSubtitle}>
-									Краткие и подробные уроки по теме
+									{t('ihsan.videoSubtitle')}
 								</Text>
 							</View>
 
@@ -517,11 +473,6 @@ const styles = StyleSheet.create({
 		gap: 13,
 	},
 
-	topicDisabled: {
-		backgroundColor: '#F0E6D2',
-		opacity: 0.7,
-	},
-
 	topicIcon: {
 		width: 40,
 		alignItems: 'center',
@@ -537,15 +488,6 @@ const styles = StyleSheet.create({
 		fontSize: 14,
 		lineHeight: 20,
 		color: COLORS.text,
-	},
-
-	topicTitleDisabled: {
-		color: '#77796E',
-	},
-
-	topicSubtitle: {
-		fontSize: 12,
-		color: '#858679',
 	},
 
 	videoButton: {

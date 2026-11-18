@@ -14,6 +14,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useContent } from '@/shared/api/useContent';
+import ContentState from '@/shared/components/ContentState';
+import { useT } from '@/shared/i18n';
+import { INTRO_COLORS as COLORS } from '@/shared/styles/style';
+
 import Svg, {
 	Circle,
 	ClipPath,
@@ -28,34 +33,25 @@ const mosqueImage = Image.resolveAssetSource(
 	require('../../../../assets/images/prophet-mosque.jpg')
 );
 
-const COLORS = {
-	green: '#063A2A',
-	greenDark: '#032B20',
-	cream: '#F6EEDB',
-	creamLight: '#FFF8E9',
-	gold: '#C9A24D',
-	goldLight: '#E8CF8B',
-	text: '#153B2D',
-	muted: '#526358',
-};
+// Значки разделов на этом экране (отличаются от значков главной).
+const SECTION_ICONS = {
+	iman: 'mosque',
+	islam: 'mosque-outline',
+	ihsan: 'heart',
+} as const;
 
-const SECTIONS = [
-	{
-		title: 'Иман',
-		icon: 'mosque' as const,
-		route: '/iman',
-	},
-	{
-		title: 'Ислам',
-		icon: 'mosque-outline' as const,
-		route: '/islam',
-	},
-	{
-		title: 'Ихсан',
-		icon: 'heart' as const,
-		route: '/ihsan',
-	},
-];
+// Маршруты экранов разделов. Разделы с другим id пока не показываем.
+const SECTION_ROUTES = {
+	iman: '/iman',
+	islam: '/islam',
+	ihsan: '/ihsan',
+} as const;
+
+type SectionId = keyof typeof SECTION_ROUTES;
+
+function isSectionId(id: string): id is SectionId {
+	return id in SECTION_ROUTES;
+}
 
 // Золотой орнамент для заголовка и нижней части панели.
 function GoldOrnament({
@@ -179,6 +175,11 @@ export default function IslamIntroScreen() {
 	const { width } = useWindowDimensions();
 
 	const contentWidth = Math.min(width - 32, 440);
+	const t = useT();
+	const { data: sections, loading, error, reload } = useContent(
+		(api, lang) => api.getSections(null, lang),
+		[]
+	);
 
 	return (
 		<View style={styles.root}>
@@ -216,7 +217,7 @@ export default function IslamIntroScreen() {
 					<View style={styles.navigationCenter}>
 						<GoldOrnament width={115} />
 						<Text style={styles.navigationTitle}>
-							Что такое ислам?
+							{t('intro.title')}
 						</Text>
 					</View>
 
@@ -246,16 +247,11 @@ export default function IslamIntroScreen() {
 				<View style={styles.panelPosition}>
 					<PanelFrame>
 						<Text style={styles.pageTitle}>
-							Что такое ислам?
+							{t('intro.title')}
 						</Text>
 
 						<Text style={styles.description}>
-							Ислам — это религия, которая призывает
-							к поклонению Единому Аллаху, следованию
-							Его посланнику Мухаммаду ﷺ и стремлению
-							к благому в этом мире и в Вечной жизни.
-							Ислам охватывает веру, поклонение,
-							нравственность и образ жизни.
+							{t('intro.description')}
 						</Text>
 
 						<View style={styles.divider}>
@@ -263,41 +259,51 @@ export default function IslamIntroScreen() {
 						</View>
 
 						<Text style={styles.sectionHeading}>
-							Основные разделы ислама:
+							{t('intro.sectionsHeading')}
 						</Text>
 
-						<View style={styles.sectionList}>
-							{SECTIONS.map((section) => (
-								<Pressable
-									key={section.title}
-									onPress={() =>
-										router.push(section.route as any)
-									}
-									style={({ pressed }) => [
-										styles.sectionCard,
-										pressed && styles.pressed,
-									]}
-								>
-									<View style={styles.sectionIcon}>
-										<MaterialCommunityIcons
-											name={section.icon}
-											size={29}
-											color={COLORS.green}
-										/>
-									</View>
+						{sections ? (
+							<View style={styles.sectionList}>
+								{sections.filter((section) => isSectionId(section.id)).map((section) => {
+									const id = section.id as SectionId;
+									return (
+										<Pressable
+											key={section.id}
+											onPress={() => router.push(SECTION_ROUTES[id])}
+											style={({ pressed }) => [
+												styles.sectionCard,
+												pressed && styles.pressed,
+											]}
+										>
+											<View style={styles.sectionIcon}>
+												<MaterialCommunityIcons
+													name={SECTION_ICONS[id]}
+													size={29}
+													color={COLORS.green}
+												/>
+											</View>
 
-									<Text style={styles.sectionTitle}>
-										{section.title}
-									</Text>
+											<Text style={styles.sectionTitle}>
+												{section.title}
+											</Text>
 
-									<Ionicons
-										name="chevron-forward"
-										size={19}
-										color="#A9843E"
-									/>
-								</Pressable>
-							))}
-						</View>
+											<Ionicons
+												name="chevron-forward"
+												size={19}
+												color="#A9843E"
+											/>
+										</Pressable>
+									);
+								})}
+							</View>
+						) : (
+							<ContentState
+								loading={loading}
+								error={error}
+								onRetry={reload}
+								color={COLORS.text}
+							/>
+						)}
 
 						<View style={styles.footerOrnament}>
 							<GoldOrnament width={180} />

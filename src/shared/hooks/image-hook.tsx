@@ -1,7 +1,7 @@
-import { Image, StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View, type ImageSourcePropType } from "react-native";
 
 interface IProps {
-	imagePath: string
+	imagePath: ImageSourcePropType
 }
 
 export function MosqueIllustration({ imagePath }: IProps) {
