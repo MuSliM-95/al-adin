@@ -1,5 +1,11 @@
 import { Stack } from "expo-router";
 
+import { ComingSoonProvider } from "@/shared/components/ComingSoonToast";
+
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <ComingSoonProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </ComingSoonProvider>
+  );
 }

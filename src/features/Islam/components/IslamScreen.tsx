@@ -16,54 +16,12 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Svg, { Circle, G, Path } from 'react-native-svg';
+import { useContent } from '@/shared/api/useContent';
+import ContentState from '@/shared/components/ContentState';
+import { useComingSoon } from '@/shared/components/ComingSoonToast';
 import { MosqueIllustration } from '@/shared/hooks/image-hook';
-
-const COLORS = {
-	background: '#032F22',
-	backgroundDark: '#02271D',
-	green: '#073E2C',
-	greenLight: '#0B563D',
-	cream: '#F6EEDB',
-	creamLight: '#FFF9EB',
-	gold: '#C9A24D',
-	goldLight: '#E7CE94',
-	text: '#15382B',
-	muted: '#526459',
-};
-
-const ISLAM_PILLARS = [
-	{
-		number: 1,
-		title: 'Шахада',
-		subtitle: 'Свидетельство веры',
-		slug: 'shahada',
-	},
-	{
-		number: 2,
-		title: 'Намаз',
-		subtitle: 'Молитва',
-		slug: 'namaz',
-	},
-	{
-		number: 3,
-		title: 'Закят',
-		subtitle: 'Обязательная милостыня',
-		slug: 'zakat',
-	},
-	{
-		number: 4,
-		title: 'Пост в Рамадан',
-		subtitle: 'Пост',
-		slug: 'fasting',
-	},
-	{
-		number: 5,
-		title: 'Хадж',
-		subtitle: 'Паломничество',
-		slug: 'hajj',
-	},
-];
-
+import { useT } from '@/shared/i18n';
+import { PANEL_COLORS as COLORS } from '@/shared/styles/style';
 
 
 // Золотой орнамент
@@ -157,6 +115,18 @@ function PillarRow({
 export default function IslamScreen() {
 	const router = useRouter();
 	const insets = useSafeAreaInsets();
+	const t = useT();
+	const showComingSoon = useComingSoon();
+	const { data, loading, error, reload } = useContent(
+		async (api, lang) => {
+			const [section, pillars] = await Promise.all([
+				api.getSection('islam', lang),
+				api.getSections('islam', lang),
+			]);
+			return { section, pillars };
+		},
+		[]
+	);
 
 	return (
 		<View style={styles.root}>
@@ -199,7 +169,7 @@ export default function IslamScreen() {
 						<GoldOrnament width={125} />
 
 						<Text style={styles.navigationTitle}>
-							Ислам
+							{t('islam.title')}
 						</Text>
 					</View>
 
@@ -215,46 +185,52 @@ export default function IslamScreen() {
 
 							<View style={styles.headerText}>
 								<Text style={styles.headerTitle}>
-									Ислам
+									{t('islam.title')}
 								</Text>
 
 								<Text style={styles.headerSubtitle}>
-									Пять столпов ислама.
+									{t('islam.headerSubtitle')}
 								</Text>
 							</View>
 						</View>
 
 						<View style={styles.separator} />
 
-						{/* Описание */}
-						<Text style={styles.description}>
-							Ислам основан на пяти столпах,
-							которые являются основой религии
-							и пути мусульманина.
-						</Text>
+						{data ? (
+							<>
+								{/* Описание */}
+								<Text style={styles.description}>
+									{data.section?.description}
+								</Text>
 
-						<View style={styles.separator} />
+								<View style={styles.separator} />
 
-						{/* Пять столпов */}
-						<Text style={styles.sectionTitle}>
-							Пять столпов ислама
-						</Text>
+								{/* Пять столпов */}
+								<Text style={styles.sectionTitle}>
+									{t('islam.sectionTitle')}
+								</Text>
 
-						<View style={styles.pillars}>
-							{ISLAM_PILLARS.map((pillar) => (
-								<PillarRow
-									key={pillar.number}
-									number={pillar.number}
-									title={pillar.title}
-									subtitle={pillar.subtitle}
-									onPress={() =>
-										router.push(
-											`/islam/${pillar.slug}` as any
-										)
-									}
-								/>
-							))}
-						</View>
+								<View style={styles.pillars}>
+									{data.pillars.map((pillar) => (
+										<PillarRow
+											key={pillar.id}
+											number={pillar.order}
+											title={pillar.title}
+											subtitle={pillar.subtitle ?? ''}
+											// Экранов столпов пока нет: показываем тост, без перехода.
+											onPress={showComingSoon}
+										/>
+									))}
+								</View>
+							</>
+						) : (
+							<ContentState
+								loading={loading}
+								error={error}
+								onRetry={reload}
+								color={COLORS.text}
+							/>
+						)}
 
 						{/* Нижний орнамент */}
 						<View style={styles.footerOrnament}>

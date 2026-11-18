@@ -16,13 +16,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, G, Path } from 'react-native-svg';
 
 import { COLORS } from '../../../shared/styles/style';
-import { IMAN_PILLARS, ImanPillar } from '../data/pillars';
-import ImanVideoPlayer, { getYouTubeId } from './ImanVideoPlayer';
+import type { Section } from '../../../shared/api';
+import { useT } from '../../../shared/i18n';
+import { getYouTubeId } from '../youtube';
+import ImanVideoPlayer from './ImanVideoPlayer';
 
 type Props = {
-  pillar: ImanPillar;
+  pillar: Section;
+  // Все основы имана по порядку: для прогресса и перехода к соседним.
+  pillars: Section[];
   paragraphs: string[];
-  // Ссылка на YouTube. Пока не приходит с сервера, кнопка показывает заглушку.
+  // Ссылка на YouTube. Без неё кнопка показывает заглушку.
   videoUrl?: string | null;
 };
 
@@ -150,23 +154,25 @@ function PanelCorner({
 
 export default function ImanPillarPage({
   pillar,
+  pillars,
   paragraphs,
-  videoUrl = 'https://youtu.be/HsPK3KfHyKM?si=p4b8BSgHez8gRcNI',
+  videoUrl = null,
 }: Props) {
+  const t = useT();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   // Открыт ли встроенный плеер под кнопкой видео
   const [playing, setPlaying] = useState(false);
   const canPlay = Boolean(videoUrl && getYouTubeId(videoUrl));
 
-  const total = IMAN_PILLARS.length;
-  const currentIndex = IMAN_PILLARS.findIndex(
-    (item) => item.number === pillar.number
+  const total = pillars.length;
+  const currentIndex = pillars.findIndex(
+    (item) => item.id === pillar.id
   );
   // Соседние основы для кнопок перехода; на краю списка будет null
-  const prevPillar = currentIndex > 0 ? IMAN_PILLARS[currentIndex - 1] : null;
+  const prevPillar = currentIndex > 0 ? pillars[currentIndex - 1] : null;
   const nextPillar =
-    currentIndex < IMAN_PILLARS.length - 1 ? IMAN_PILLARS[currentIndex + 1] : null;
+    currentIndex < pillars.length - 1 ? pillars[currentIndex + 1] : null;
 
   return (
     <View style={styles.root}>
@@ -208,7 +214,7 @@ export default function ImanPillarPage({
             <GoldOrnament width={115} />
 
             <Text style={styles.navigationTitle}>
-              Основы имана
+              {t('pillar.navTitle')}
             </Text>
           </View>
 
@@ -228,14 +234,14 @@ export default function ImanPillarPage({
               <View style={styles.badgeOuter}>
                 <View style={styles.badgeInner}>
                   <Text style={styles.badgeNumber}>
-                    {pillar.number}
+                    {pillar.order}
                   </Text>
                 </View>
               </View>
             </View>
 
             <Text style={styles.eyebrow}>
-              ОСНОВА ИМАНА № {pillar.number}
+              {t('pillar.eyebrow', { number: pillar.order })}
             </Text>
 
             <Text style={styles.title}>
@@ -267,18 +273,18 @@ export default function ImanPillarPage({
             <View style={styles.progressSection}>
               <View style={styles.progressHeading}>
                 <Text style={styles.progressLabel}>
-                  Изучение основ имана
+                  {t('pillar.progressLabel')}
                 </Text>
 
                 <Text style={styles.progressCount}>
-                  {pillar.number} / {total}
+                  {t('pillar.progressCount', { number: pillar.order, total })}
                 </Text>
               </View>
 
               <View style={styles.progressDots}>
-                {IMAN_PILLARS.map((item, index) => (
+                {pillars.map((item, index) => (
                   <View
-                    key={item.number}
+                    key={item.id}
                     style={[
                       styles.progressDot,
                       index <= currentIndex
@@ -295,7 +301,7 @@ export default function ImanPillarPage({
               disabled={!canPlay}
               onPress={() => setPlaying((value) => !value)}
               accessibilityRole="button"
-              accessibilityLabel={canPlay ? 'Видео-урок' : 'Видео скоро появится'}
+              accessibilityLabel={canPlay ? t('pillar.video') : t('pillar.videoSoon')}
               style={({ pressed }) => [
                 styles.videoButton,
                 !canPlay && styles.videoButtonDisabled,
@@ -314,10 +320,10 @@ export default function ImanPillarPage({
                 ]}
               >
                 {!canPlay
-                  ? 'Видео скоро появится'
+                  ? t('pillar.videoSoon')
                   : playing
-                    ? 'Скрыть видео'
-                    : 'Видео-урок'}
+                    ? t('pillar.videoHide')
+                    : t('pillar.video')}
               </Text>
             </Pressable>
 
@@ -329,9 +335,9 @@ export default function ImanPillarPage({
             <View style={styles.pagerRow}>
               <Pressable
                 disabled={!prevPillar}
-                onPress={() => prevPillar && router.replace(`/iman/${prevPillar.id}`)}
+                onPress={() => prevPillar && router.replace({ pathname: '/iman/[id]', params: { id: prevPillar.id } })}
                 accessibilityRole="button"
-                accessibilityLabel="Предыдущая основа"
+                accessibilityLabel={t('pillar.prevA11y')}
                 style={({ pressed }) => [
                   styles.pagerButton,
                   !prevPillar && styles.pagerButtonDisabled,
@@ -339,15 +345,15 @@ export default function ImanPillarPage({
                 ]}
               >
                 <Text style={[styles.pagerText, !prevPillar && styles.pagerTextDisabled]}>
-                  ← Предыдущая
+                  {t('pillar.prev')}
                 </Text>
               </Pressable>
 
               <Pressable
                 disabled={!nextPillar}
-                onPress={() => nextPillar && router.replace(`/iman/${nextPillar.id}`)}
+                onPress={() => nextPillar && router.replace({ pathname: '/iman/[id]', params: { id: nextPillar.id } })}
                 accessibilityRole="button"
-                accessibilityLabel="Следующая основа"
+                accessibilityLabel={t('pillar.nextA11y')}
                 style={({ pressed }) => [
                   styles.pagerButton,
                   !nextPillar && styles.pagerButtonDisabled,
@@ -355,7 +361,7 @@ export default function ImanPillarPage({
                 ]}
               >
                 <Text style={[styles.pagerText, !nextPillar && styles.pagerTextDisabled]}>
-                  Следующая →
+                  {t('pillar.next')}
                 </Text>
               </Pressable>
             </View>
@@ -369,7 +375,7 @@ export default function ImanPillarPage({
         </View>
 
         <Text style={styles.footerText}>
-          Ильм Ад-Дин
+          {t('home.appTitle')}
         </Text>
       </ScrollView>
     </View>

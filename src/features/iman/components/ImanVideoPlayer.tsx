@@ -2,16 +2,11 @@ import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
+import { useT } from '../../../shared/i18n';
 import { COLORS } from '../../../shared/styles/style';
+import { getYouTubeId } from '../youtube';
 
-// Достаём 11-символьный ID видео из ссылок youtube.com и youtu.be.
-// Любой другой адрес возвращает null: плеер не откроет произвольный сайт.
-export function getYouTubeId(url: string): string | null {
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
-  );
-  return match ? match[1] : null;
-}
+export { getYouTubeId };
 
 const EMBED_PREFIX = 'https://www.youtube.com/embed/';
 
@@ -21,6 +16,7 @@ type Props = {
 
 // Встроенный плеер YouTube, 16:9. Если видео не встраивается, показываем запасную кнопку.
 export default function ImanVideoPlayer({ videoUrl }: Props) {
+  const t = useT();
   const [failed, setFailed] = useState(false);
   const videoId = getYouTubeId(videoUrl);
 
@@ -36,7 +32,7 @@ export default function ImanVideoPlayer({ videoUrl }: Props) {
         style={styles.fallback}
       >
         <Text style={styles.fallbackText}>
-          Видео не открывается здесь. Открыть в YouTube
+          {t('video.fallback')}
         </Text>
       </Pressable>
     );

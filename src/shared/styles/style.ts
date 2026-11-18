@@ -14,15 +14,28 @@ export const COLORS = {
   questionBackground: '#0F4D48',
 };
 
+// Палитра экранов «Ислам» и «Ихсан» (значения перенесены без изменений).
+export const PANEL_COLORS = {
+  background: '#032F22',
+  backgroundDark: '#02271D',
+  green: '#073E2C',
+  greenLight: '#0B563D',
+  cream: '#F6EEDB',
+  creamLight: '#FFF9EB',
+  gold: '#C9A24D',
+  goldLight: '#E7CE94',
+  text: '#15382B',
+  muted: '#526459',
+};
 
-// Все цвета берём из shared/styles, локальной палитры нет.
-// const THEME = {
-//   green: COLORS.background,
-//   greenDark: COLORS.backgroundDark,
-//   cream: COLORS.cream,
-//   creamLight: COLORS.creamLight,
-//   gold: COLORS.gold,
-//   goldLight: COLORS.goldLight,
-//   text: COLORS.darkText,
-//   muted: COLORS.secondaryText,
-// };
+// Палитра экрана «Что такое ислам?» (значения перенесены без изменений).
+export const INTRO_COLORS = {
+  green: '#063A2A',
+  greenDark: '#032B20',
+  cream: '#F6EEDB',
+  creamLight: '#FFF8E9',
+  gold: '#C9A24D',
+  goldLight: '#E8CF8B',
+  text: '#153B2D',
+  muted: '#526358',
+};
