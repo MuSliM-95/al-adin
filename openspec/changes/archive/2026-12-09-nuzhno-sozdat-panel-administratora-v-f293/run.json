@@ -1,0 +1,921 @@
+{
+  "version": 2,
+  "id": "fd33a56a-ccfa-4b67-a5d9-4b19415b3d35",
+  "changeId": "nuzhno-sozdat-panel-administratora-v-f293",
+  "title": "Панель администратора категорий и глав",
+  "task": "Нужно создать панель администратора. \nв панели можно задавать категорию \nПод-категорию, я скину модели \nКатегория \nimport { CreationOptional, InferAttributes, InferCreationAttributes, NonAttribute } from 'sequelize';\nimport { Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';\nimport { ChapterModel } from '../../chapter/model/chapter.model';\n\n@Table({ tableName: 'categories' })\nexport class CategoryModel extends Model<InferAttributes<CategoryModel>, InferCreationAttributes<CategoryModel>> {\n\t@Column({ type: DataType.INTEGER, primaryKey: true, autoIncrement: true })\n\tdeclare id: CreationOptional<number>;\n\n\t@Column({ type: DataType.STRING, allowNull: false })\n\tdeclare name: string;\n\n\t@Column({ type: DataType.STRING, allowNull: false })\n\tdeclare title: string;\n\n\t@Column({ type: DataType.STRING, allowNull: false })\n\tdeclare subtitle: string;\n\n\t@Column({ type: DataType.TEXT, allowNull: false })\n\tdeclare description: string;\n\n\t@Column({ type: DataType.STRING, field: 'image_url', allowNull: false })\n\tdeclare imageUrl: string;\n\n\t@Column({ type: DataType.INTEGER, allowNull: false })\n\tdeclare position: number;\n\n\t@Column({ type: DataType.DATE, field: 'created_at' })\n\tdeclare createdAt: CreationOptional<Date>;\n\n\t@Column({ type: DataType.DATE, field: 'updated_at' })\n\tdeclare updatedAt: CreationOptional<Date>;\n\n\t@HasMany(() => ChapterModel, { as: `chapters`, foreignKey: 'categoryId' })\n\tdeclare chapters?: NonAttribute<ChapterModel[]>;\n}\n\nПод-категория \n\nimport { CreationOptional, InferAttributes, InferCreationAttributes } from 'sequelize';\nimport { Column, DataType, Model, Table } from 'sequelize-typescript';\n\n@Table({ tableName: 'chapters' })\nexport class ChapterModel extends Model<InferAttributes<ChapterModel>, InferCreationAttributes<ChapterModel>> {\n\t@Column({ type: 'INTEGER', primaryKey: true, autoIncrement: true })\n\tdeclare id: CreationOptional<number>;\n\n\t@Column({ type: DataType.STRING, allowNull: false })\n\tdeclare name: string;\n\n\t@Column({ type: DataType.TEXT, allowNull: true })\n\tdeclare text: string;\n\n\t@Column({ type: DataType.DATE, field: 'created_at' })\n\tdeclare createdAt: CreationOptional<Date>;\n\n\t@Column({ type: DataType.DATE, field: 'updated_at' })\n\tdeclare updatedAt: CreationOptional<Date>;\n}\n\nНужно возможность добавлять эти данные. Также выводе категории пример Иман, Ислам, Исхан. \nНужно уже стягивать данные с сервера. Придерживайся стиля проекта",
+  "projectPath": "E:/Developments/al-adin",
+  "worktreePath": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\worktrees\\al-adin-nuzhno-sozdat-panel-administratora-v-f293",
+  "branch": "purpleflow/nuzhno-sozdat-panel-administratora-v-f293",
+  "baseCommit": "564b7b3e97fba5363d5313013228041c83d4c9a0",
+  "baseBranch": "main",
+  "testCommand": "",
+  "setupCommand": "npm ci",
+  "lintCommand": "npx tsc --noEmit",
+  "mode": "task",
+  "workspace": "worktree",
+  "visual": true,
+  "runCommand": "npx expo start --web --port {port}",
+  "appUrl": "http://localhost:{port}",
+  "envFiles": [],
+  "prepared": true,
+  "models": {
+    "planner": "opus",
+    "executor": "sonnet",
+    "reviewer": "",
+    "visual": "",
+    "manager": "",
+    "scan": ""
+  },
+  "agents": {
+    "planner": "claude",
+    "executor": "claude",
+    "reviewer": "codex"
+  },
+  "status": "finished",
+  "next": "finish",
+  "attempts": [
+    {
+      "stage": "baseline",
+      "attempt": 1,
+      "startedAt": "2026-12-09T02:12:07.853Z",
+      "status": "done",
+      "endedAt": "2026-12-09T02:16:08.527Z",
+      "summary": "Эталон снят"
+    },
+    {
+      "stage": "clarify",
+      "attempt": 1,
+      "startedAt": "2026-12-09T02:12:07.860Z",
+      "status": "done",
+      "model": "opus",
+      "tokens": {
+        "input": 9,
+        "output": 10568,
+        "cacheRead": 406840,
+        "cacheWrite": 75723,
+        "costUsd": 0.671379
+      },
+      "endedAt": "2026-12-09T02:16:48.083Z",
+      "summary": "Вопросов: 4"
+    },
+    {
+      "stage": "gate0",
+      "attempt": 1,
+      "startedAt": "2026-12-09T02:16:48.095Z",
+      "status": "done",
+      "endedAt": "2026-12-09T02:33:09.938Z",
+      "summary": "Ответов: 4"
+    },
+    {
+      "stage": "plan",
+      "attempt": 1,
+      "startedAt": "2026-12-09T02:33:10.338Z",
+      "status": "done",
+      "model": "opus",
+      "tokens": {
+        "input": 23,
+        "output": 49447,
+        "cacheRead": 2112431,
+        "cacheWrite": 119176,
+        "costUsd": 2.0073982
+      },
+      "endedAt": "2026-12-09T02:41:56.453Z",
+      "summary": "Готово. `openspec validate nuzhno-sozdat-panel-administratora-v-f293 --strict` проходит без ошибок и предупреждений."
+    },
+    {
+      "stage": "gate1",
+      "attempt": 1,
+      "startedAt": "2026-12-09T02:41:56.463Z",
+      "status": "done",
+      "endedAt": "2026-12-09T03:13:03.365Z",
+      "summary": "Принято"
+    },
+    {
+      "stage": "implement",
+      "attempt": 1,
+      "startedAt": "2026-12-09T03:13:03.444Z",
+      "status": "done",
+      "model": "sonnet",
+      "tokens": {
+        "input": 125,
+        "output": 131908,
+        "cacheRead": 19188504,
+        "cacheWrite": 304746,
+        "costUsd": 4.1405834
+      },
+      "output": "Готово. Итог:\n\n## Что сделано\n\n**Общие утилиты**\n- `src/shared/api/url.ts` — `buildUrl`/`Query` вынесены из `http.ts` без изменения поведения; `src/shared/api/http.ts` теперь импортирует их.\n- `src/shared/i18n/locales/ru.ts` — ключи `admin.*` (экраны, подписи полей, кнопки, ошибки валидации и входа, «Сохранение недоступно…», «Демо-режим…», «Панель доступна только в браузере»). `MessageKey` не сломан.\n- `src/shared/styles/style.ts` — в `COLORS` добавлены `danger` и `dangerLight`.\n\n**Клиент панели (`src/shared/admin/`)**\n- `types.ts` — `AdminCategory`, `AdminChapter`, `AdminSession`, `CategoryInput`, `ChapterInput`, `AdminApiError` (со `status` и `notImplemented`), `isNotImplemented`.\n- `client.ts` — интерфейс `AdminApi`.\n- `http.ts` — реализация на `fetch`, `credentials: 'include'` во всех запросах; 401 у `getSession()` → `null`, 501 помечается `notImplemented`, 204 и пустое тело не считаются ошибкой.\n- `mock.ts` — хранилище в памяти на данных `mockRu` (категории из `Section.id`, главы — дочерние разделы); login принимает любой непустой логин/пароль как `ADMIN`, logout обнуляет сессию.\n- `index.ts` — `getAdminApi()` (HTTP при `EXPO_PUBLIC_API_URL`, иначе мок) и `isDemoMode()`.\n- `session.tsx` — `AdminSessionProvider`/`useAdminSession` (`loading|anonymous|admin|denied`), сессия только через `getSession()`, роль не `ADMIN` даёт `denied` + `logout()`; на iOS/Android запрос сессии не отправляется.\n- `useAdminResource.ts` — загрузка с ключом, `reload`, локальный `setData`.\n\n**Панель (`src/features/admin/`, маршруты `src/app/admin/`)**\n- `AdminShell` (градиент + кремовая шапка с золотой рамкой, «Выйти», пометка демо-режима), `AdminField`, `AdminGuard` (Redirect на вход, отказ без роли, текст про браузер вне web), `AdminLoginScreen`, `AdminCategoriesScreen`, `AdminCategoryScreen`, `CategoryForm`, `ChapterForm`, `confirm.ts` (подтверждение удаления), `useAdmin.ts`.\n- Маршруты: `_layout.tsx` (провайдер только в `/admin`), `index`, `login`, `categories/new`, `categories/[id]`.\n- `validation.ts` — проверка полей; при 501/404 показывается «Сохранение недоступно…», список не меняется, введённое остаётся в форме.\n\n**Главный экран**\n- `src/shared/api/categories.ts` — `loadHomeSections()`: `GET /categories` через `buildUrl`, `ApiError` при не-2xx, только `iman`/`islam`/`ihsan`, порядок по `position`, при пустом/ошибочном ответе и без `EXPO_PUBLIC_API_URL` — плитки из заглушки. `ContentApi` не тронут.\n- `HomeMain.tsx` — плитки из `loadHomeSections()`, значки и маршруты из локальных таблиц, фильтр по фиксированному id убран.\n\n**Тесты** — 4 новых набора (`shared/admin/__tests__/http.test.ts`, `mock.test.ts`, `shared/api/__tests__/categories.test.ts`, `features/admin/__tests__/validation.test.ts`). `npx jest src/shared src/features` — 52 теста, 8 наборов, все проходят; `npx tsc --noEmit` чисто; `npx expo lint` — 0 ошибок (12 предупреждений, все в `IslamScreen.tsx`/`IhsanScreen.tsx`, которые я не трогал).\n\n## Чего не сделал\n- **Пункты 7.3 и 7.4 оставил незакрытыми** — ручную проверку в веб-сборке провести не смог: `npx expo start --web` в этом окружении падает с 500 на любом маршруте, включая корень (`Image.default.resolveAssetSource is not a function`) — это уже известная проблема проекта, не связанная с изменениями. Вместо этого проверил `npx expo export -p web`: сборка проходит, в сгенерированных маршрутах есть `/admin`, `/admin/login`, `/admin/categories/new`, `/admin/categories/[id]`.\n- **Вне объёма плана (мелкие файлы)**: `src/features/admin/components/confirm.ts`, `src/features/admin/components/useAdmin.ts`, `src/app/admin/categories/[id].tsx` (в Impact он есть), плюс `COLORS.danger/dangerLight` — минимально необходимые вспомогательные файлы/цвета, без новых зависимостей.\n- Неудачные попытки правки: `sed`/python с BOM не сработали, `tasks.md` отмечен через node — файл содержит BOM, формат не менял.",
+      "endedAt": "2026-12-09T03:48:15.522Z",
+      "summary": "Готово. Итог:"
+    },
+    {
+      "stage": "tests",
+      "attempt": 1,
+      "startedAt": "2026-12-09T03:48:17.409Z",
+      "status": "done",
+      "endedAt": "2026-12-09T03:48:23.502Z",
+      "summary": "Линтер — ok"
+    },
+    {
+      "stage": "review",
+      "attempt": 1,
+      "startedAt": "2026-12-09T03:48:17.561Z",
+      "status": "failed",
+      "tokens": {
+        "input": 847497,
+        "output": 5237,
+        "cacheRead": 613632,
+        "cacheWrite": 0
+      },
+      "endedAt": "2026-12-09T03:52:10.334Z",
+      "summary": "Блокирующих: 5"
+    },
+    {
+      "stage": "implement",
+      "attempt": 2,
+      "startedAt": "2026-12-09T03:52:11.082Z",
+      "status": "done",
+      "model": "sonnet",
+      "tokens": {
+        "input": 57,
+        "output": 55512,
+        "cacheRead": 16305375,
+        "cacheWrite": 75985,
+        "costUsd": 6.516317400000002
+      },
+      "output": "Готово. Итог второй попытки.\n\n## Исправления по замечаниям ревьюера\n\n**1. Доступ только после подтверждённого `/auth/me`** (`session.tsx`, новый `sessionLogic.ts`)\n- Логика решения вынесена в `confirmAdminSession(api)`: `admin` только при ответе `/auth/me` с ролью `ADMIN`; `null`/ошибка → `anonymous`, другая роль → `denied`. Ответ `login` больше нигде не подставляется вместо сессии — если cookie не принята, состояние остаётся `anonymous` и `signIn` отклоняется.\n- Покрыто `__tests__/session.test.ts`: успешный login + `null` от `/auth/me` → `anonymous`, ошибка `/auth/me` → `anonymous`, роль не `ADMIN` → `denied` (+ `logout`).\n\n**2. Нормализация числовых id** (`http.ts`)\n- Все id в ответах (`категории`, `главы`, `categoryId`, `id` сессии) приводятся к строке через `idOf`; списки проходят через `toList` и сортируются по `position`. Тест на числовые id и на сравнение со строковым параметром маршрута добавлен.\n\n**3. Гонка при параллельных удалениях** (`useAdminResource.ts`, оба экрана)\n- Вместо `setData(готовый список)` — `updateData(updater)`: поправка применяется функциональным `setState` к текущему состоянию, а не к списку из замыкания. Плюс удаление блокирует все строки (`deleting` — флаг), а не только свою. Чистая функция `applyResourceUpdate` покрыта тестом: два удаления подряд не возвращают удалённую строку.\n\n**4. Сброс сессии при 401** (`http.ts`, новый `unauthorized.ts`)\n- `notifyAdminUnauthorized()` вызывается при 401 на любом запросе панели, кроме `/auth/me`, `/auth/logout` и `/auth/login` (там 401 — «сессии нет» / «неверный пароль»). Провайдер подписан через `onAdminUnauthorized` и переводит состояние в `anonymous`, поэтому `AdminGuard` уводит на вход, а загруженные данные больше не показываются. Тест проверяет вызов подписчика на чтении/записи и его отсутствие на `/auth/me`, `/auth/logout`, `/auth/login`.\n\n**5. Запасные плитки без сети** (`categories.ts`, `mock/index.ts`)\n- `fallbackHomeSections(lang)` читает встроенные `MOCK_DATA` напрямую; `api.getSections` больше не вызывается. Тест подставляет HTTP-клиент контента и проверяет, что при 500 выполнен только `GET /categories`, подписи — из заглушки; отдельный тест — при сетевой ошибке.\n\n## Необязательные заметки — тоже сделаны\n- `ChapterForm`: ключ формы теперь `new:${formVersion}`, `onChapterSaved` инкрементирует версию — после создания поля очищаются.\n- `http.test.ts`: `credentials: 'include'` проверяется на всех 11 вызовах, включая POST/PATCH глав, DELETE и auth-методы.\n\n## Проверка\n`npx jest src/shared src/features --forceExit` — 64 теста, 10 наборов, все проходят. `npx tsc --noEmit` — чисто. `npx expo lint` — 0 ошибок (12 предупреждений, все в `IslamScreen.tsx`/`IhsanScreen.tsx`, их я не трогал). `npx expo export -p web` собирается, маршруты `/admin*` на месте. Пункты 7.3/7.4 в `tasks.md` по-прежнему не закрыты: `npx expo start --web` в этом окружении падает с 500 (`Image.default.resolveAssetSource is not a function`) на всех маршрутах — известная проблема проекта, не связанная с изменением.\n\n**Изменённые файлы этой попытки:** `src/shared/admin/session.tsx`, `sessionLogic.ts` (новый), `unauthorized.ts` (новый), `http.ts`, `useAdminResource.ts`, `src/features/admin/components/AdminCategoriesScreen.tsx`, `AdminCategoryScreen.tsx`, `src/shared/api/categories.ts`, `src/shared/api/mock/index.ts`; тесты `__tests__/http.test.ts`, `__tests__/session.test.ts`, `__tests__/useAdminResource.test.ts`, `src/shared/api/__tests__/categories.test.ts`.",
+      "endedAt": "2026-12-09T04:06:44.136Z",
+      "summary": "Готово. Итог второй попытки."
+    },
+    {
+      "stage": "tests",
+      "attempt": 2,
+      "startedAt": "2026-12-09T04:06:44.359Z",
+      "status": "done",
+      "endedAt": "2026-12-09T04:06:50.740Z",
+      "summary": "Линтер — ok"
+    },
+    {
+      "stage": "review",
+      "attempt": 2,
+      "startedAt": "2026-12-09T04:06:44.385Z",
+      "status": "done",
+      "tokens": {
+        "input": 540757,
+        "output": 3294,
+        "cacheRead": 432640,
+        "cacheWrite": 0
+      },
+      "endedAt": "2026-12-09T04:08:47.614Z",
+      "summary": "Без блокирующих, заметок: 2"
+    },
+    {
+      "stage": "visual",
+      "attempt": 1,
+      "startedAt": "2026-12-09T04:08:47.692Z",
+      "status": "failed",
+      "model": "sonnet",
+      "tokens": {
+        "input": 64,
+        "output": 92747,
+        "cacheRead": 4775451,
+        "cacheWrite": 148541,
+        "costUsd": 1.7764955999999996
+      },
+      "endedAt": "2026-12-09T04:31:30.488Z",
+      "summary": "Проблем: 1, скриншотов: 3"
+    },
+    {
+      "stage": "visual",
+      "attempt": 2,
+      "startedAt": "2026-12-09T10:52:12.786Z",
+      "status": "done",
+      "model": "sonnet",
+      "tokens": {
+        "input": 51,
+        "output": 57401,
+        "cacheRead": 3069610,
+        "cacheWrite": 109449,
+        "costUsd": 1.1546955
+      },
+      "endedAt": "2026-12-09T11:06:30.549Z",
+      "summary": "Не удалось проверить: Нестабильное окружение: `expo start --web` отдаёт 500 на всех маршрутах (`Image.default.resolveAssetSource is not a function` на верхнем уровне MosqueHero.tsx:18 и IslamIntroScreen.tsx:32 — файлы не менялись задачей, тот же 500 в предыдущем визуальном прогоне), поэтому админ-панель в браузере показать и пройти сценарии нельзя. Нужно исправить импорт картинки, чтобы веб-сборка рендерилась. Тесты (6"
+    },
+    {
+      "stage": "gate2",
+      "attempt": 1,
+      "startedAt": "2026-12-09T11:06:33.455Z",
+      "status": "done",
+      "endedAt": "2026-12-09T11:13:15.981Z",
+      "summary": "Принято"
+    },
+    {
+      "stage": "finish",
+      "attempt": 1,
+      "startedAt": "2026-12-09T11:13:16.238Z",
+      "status": "done",
+      "endedAt": "2026-12-09T11:13:17.109Z",
+      "summary": "Коммит в purpleflow/nuzhno-sozdat-panel-administratora-v-f293"
+    }
+  ],
+  "planRetries": 0,
+  "implAttemptsUsed": 2,
+  "implAttemptsLimit": 3,
+  "tests": [
+    {
+      "at": "2026-12-09T03:48:23.466Z",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 5907,
+      "output": "$ npx tsc --noEmit\nnpm notice run al-adin@1.0.0 npx\nnpm notice run ^\"tsc^\" --noEmit",
+      "checks": [
+        {
+          "kind": "lint",
+          "command": "npx tsc --noEmit",
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 5907,
+          "output": "npm notice run al-adin@1.0.0 npx\nnpm notice run ^\"tsc^\" --noEmit"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-09T04:06:50.739Z",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 6360,
+      "output": "$ npx tsc --noEmit\nnpm notice run al-adin@1.0.0 npx\nnpm notice run ^\"tsc^\" --noEmit",
+      "checks": [
+        {
+          "kind": "lint",
+          "command": "npx tsc --noEmit",
+          "passed": true,
+          "exitCode": 0,
+          "durationMs": 6360,
+          "output": "npm notice run al-adin@1.0.0 npx\nnpm notice run ^\"tsc^\" --noEmit"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "at": "2026-12-09T03:52:10.333Z",
+      "blocking": [
+        {
+          "file": "src/shared/admin/session.tsx",
+          "line": 88,
+          "message": "При 401, пустом ответе или сбое GET /auth/me используется ответ login, и состояние становится admin. Панель начинает запрашивать категории без подтверждённой сессии. Доступ нужно открывать только после успешного /auth/me с ролью ADMIN.\n\nСценарий: В session.tsx signIn подставляет logged, если getSession вернул null или завершился ошибкой. При успешном login и непринятой браузером cookie последующий /auth/me вернёт 401, но состояние станет admin и начнутся запросы категорий."
+        },
+        {
+          "file": "src/shared/admin/http.ts",
+          "line": 82,
+          "message": "Числовые id сервера не преобразуются в строки. В маршруте id — строка, поэтому AdminCategoryScreen сравнивает, например, 1 === '1' и показывает «Категория не найдена» для существующей категории. Нужна нормализация идентификаторов в ответах HTTP-клиента.\n\nСценарий: В http.ts ответы только приводятся к TypeScript-типам, без преобразования id. При числовом id из серверной модели сравнение item.id === id в AdminCategoryScreen.tsx не находит категорию, поскольку параметр маршрута — строка."
+        },
+        {
+          "file": "src/features/admin/components/AdminCategoriesScreen.tsx",
+          "line": 57,
+          "message": "Можно одновременно удалить разные категории: блокируется только текущая строка. Оба обработчика фильтруют захваченный старый data, поэтому последний ответ возвращает на экран категорию, уже удалённую первым запросом. Такая же гонка есть при удалении глав в AdminCategoryScreen.tsx:87.\n\nСценарий: В обоих экранах блокируется только удаляемая строка, а setData получает список из замыкания. Если подтвердить удаление двух строк до завершения запросов, второй успешный ответ восстановит в интерфейсе первую удалённую строку."
+        },
+        {
+          "file": "src/shared/admin/http.ts",
+          "line": 42,
+          "message": "401 при чтении или записи только выбрасывает ошибку и не сбрасывает AdminSessionProvider. После истечения сессии панель продолжает показывать загруженные данные и отправлять запросы изменения вместо перехода на вход, нарушая инвариант доступа без активной сессии.\n\nСценарий: HTTP-клиент выбрасывает AdminApiError при 401, но useAdminResource и обработчики форм не сбрасывают сессию. После истечения cookie состояние остаётся admin: загруженная панель доступна, повторные изменения отправляются без перенаправления на вход. Серверная защита при этом не обходится."
+        },
+        {
+          "file": "src/shared/api/categories.ts",
+          "line": 81,
+          "message": "При сбое /categories запасные плитки загружаются через переданный HTTP ContentApi, то есть с /sections, вместо встроенной заглушки. Если /sections зависнет, главный экран останется в загрузке; если вернёт другие подписи, прежний вид не восстановится. Запасной набор должен браться непосредственно из мок-данных.\n\nСценарий: fallbackHomeSections вызывает переданный api.getSections; при заданном API URL getContentApi возвращает HTTP-клиент. Поэтому после ошибки или пустого /categories резерв зависит от /sections: зависший запрос задерживает плитки, а серверные подписи заменяют ожидаемые подписи заглушки."
+        }
+      ],
+      "notes": [
+        {
+          "file": "src/features/admin/components/ChapterForm.tsx",
+          "line": 53,
+          "message": "После создания главы поля не очищаются: editing остаётся null, ключ формы остаётся 'new'. Повторное нажатие «Добавить» создаёт ещё одну главу с теми же значениями."
+        },
+        {
+          "file": "src/shared/admin/__tests__/http.test.ts",
+          "line": 41,
+          "message": "Проверка credentials охватывает только пять методов; отсутствуют проверки POST/PATCH глав и сценарии сессии, включая отказ /auth/me после успешного login."
+        }
+      ],
+      "plan": [
+        {
+          "task": "1.1 Прочитать документацию Expo SDK 58",
+          "status": "partial",
+          "note": "Чтение документации по коду подтвердить нельзя."
+        },
+        {
+          "task": "1.2 Вынести buildUrl",
+          "status": "done",
+          "note": "src/shared/api/url.ts; http.ts импортирует функцию с прежним поведением."
+        },
+        {
+          "task": "1.3 Добавить тексты панели",
+          "status": "done",
+          "note": "src/shared/i18n/locales/ru.ts."
+        },
+        {
+          "task": "2.1 Реализовать валидацию",
+          "status": "done",
+          "note": "src/features/admin/validation.ts."
+        },
+        {
+          "task": "2.2 Добавить тесты валидации",
+          "status": "done",
+          "note": "src/features/admin/__tests__/validation.test.ts."
+        },
+        {
+          "task": "3.1 Добавить типы панели",
+          "status": "done",
+          "note": "src/shared/admin/types.ts."
+        },
+        {
+          "task": "3.2 Добавить интерфейс AdminApi",
+          "status": "done",
+          "note": "src/shared/admin/client.ts."
+        },
+        {
+          "task": "3.3 Реализовать HTTP-клиент",
+          "status": "partial",
+          "note": "Методы и credentials реализованы; идентификаторы серверных моделей не нормализуются для строковых маршрутов."
+        },
+        {
+          "task": "3.4 Реализовать мок-хранилище",
+          "status": "done",
+          "note": "src/shared/admin/mock.ts: CRUD, исходные данные, сессия в памяти."
+        },
+        {
+          "task": "3.5 Добавить выбор клиента",
+          "status": "done",
+          "note": "src/shared/admin/index.ts."
+        },
+        {
+          "task": "3.6 Добавить тесты HTTP-клиента",
+          "status": "partial",
+          "note": "Нет проверки всех методов и тел POST/PATCH глав; credentials проверены не для каждого запроса."
+        },
+        {
+          "task": "3.7 Добавить тесты мок-клиента",
+          "status": "done",
+          "note": "src/shared/admin/__tests__/mock.test.ts."
+        },
+        {
+          "task": "4.1 Реализовать провайдер сессии",
+          "status": "partial",
+          "note": "Состояния и методы есть; signIn допускает доступ при неуспешном /auth/me, 401 ресурсов не закрывает панель."
+        },
+        {
+          "task": "4.2 Исключить сохранение учётных данных",
+          "status": "done",
+          "note": "Пароль только в состоянии формы; cookie передаётся через credentials, записи в хранилища и консоль нет."
+        },
+        {
+          "task": "4.3 Подключить провайдер в admin/_layout",
+          "status": "done",
+          "note": "src/app/admin/_layout.tsx."
+        },
+        {
+          "task": "5.1 Создать AdminShell",
+          "status": "done",
+          "note": "AdminShell.tsx: градиент, шапка, выход, палитра COLORS."
+        },
+        {
+          "task": "5.2 Создать AdminField",
+          "status": "done",
+          "note": "AdminField.tsx используется в формах и на входе."
+        },
+        {
+          "task": "5.3 Создать AdminGuard",
+          "status": "done",
+          "note": "AdminGuard.tsx обрабатывает состояния и запрещает мобильные платформы."
+        },
+        {
+          "task": "5.4 Создать экран входа",
+          "status": "done",
+          "note": "AdminLoginScreen.tsx и src/app/admin/login.tsx."
+        },
+        {
+          "task": "5.5 Создать список категорий",
+          "status": "partial",
+          "note": "Список, переходы и подтверждение есть; параллельные удаления восстанавливают удалённые строки на экране."
+        },
+        {
+          "task": "5.6 Создать CategoryForm",
+          "status": "done",
+          "note": "CategoryForm.tsx проверяет поля и сохраняет ввод при ошибке записи."
+        },
+        {
+          "task": "5.7 Создать маршрут новой категории",
+          "status": "done",
+          "note": "src/app/admin/categories/new.tsx."
+        },
+        {
+          "task": "5.8 Создать экран категории",
+          "status": "partial",
+          "note": "CRUD глав есть; числовой id сервера не совпадает со строковым параметром маршрута, удаления глав подвержены гонке."
+        },
+        {
+          "task": "5.9 Создать ChapterForm",
+          "status": "done",
+          "note": "ChapterForm.tsx: name, text, validateChapter и categoryId."
+        },
+        {
+          "task": "5.10 Перевести тексты панели на useT",
+          "status": "done",
+          "note": "Подписи и сообщения компонентов панели используют словарь."
+        },
+        {
+          "task": "6.1 Создать loadHomeSections",
+          "status": "partial",
+          "note": "Запрос, фильтрация и сортировка есть; запасной набор при подключённом сервере запрашивается через HTTP ContentApi вместо заглушки."
+        },
+        {
+          "task": "6.2 Перевести HomeMain на категории",
+          "status": "done",
+          "note": "HomeMain.tsx использует loadHomeSections, локальные таблицы значков и маршрутов."
+        },
+        {
+          "task": "6.3 Добавить тесты категорий",
+          "status": "partial",
+          "note": "Основные сценарии представлены; fallback проверяется с mockApi, поэтому ошибочная зависимость от HTTP /sections не обнаруживается."
+        },
+        {
+          "task": "7.1 Прогнать Jest",
+          "status": "partial",
+          "note": "Результат проверяется отдельно согласно инструкции пользователя."
+        },
+        {
+          "task": "7.2 Проверить TypeScript, lint и зависимости",
+          "status": "partial",
+          "note": "Результаты проверок оцениваются отдельно; отсутствие новых зависимостей относительно базы не подтверждено."
+        },
+        {
+          "task": "7.3 Проверить демо-режим в веб-сборке",
+          "status": "missing",
+          "note": "Ручная проверка не подтверждена; пункт не отмечен исполнителем."
+        },
+        {
+          "task": "7.4 Проверить перенаправления, плитки и выход",
+          "status": "missing",
+          "note": "Ручная проверка не подтверждена; пункт не отмечен исполнителем."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-09T04:08:47.614Z",
+      "blocking": [],
+      "notes": [
+        {
+          "file": null,
+          "line": null,
+          "message": "Все пять прошлых блокирующих замечаний исправлены в текущем коде. Сравнить ветку с 564b7b3e не удалось: .git ссылается на недоступный каталог E:/Developments/al-adin/.git/worktrees/…; проверены текущие версии всех перечисленных файлов."
+        },
+        {
+          "file": "src/features/admin/components/AdminLoginScreen.tsx",
+          "line": 44,
+          "message": "При входе пользователя без ADMIN показывается общая ошибка логина вместо admin.accessDenied: состояние denied этот экран отдельно не обрабатывает. Доступ к данным при этом закрыт.",
+          "origin": "new"
+        }
+      ],
+      "plan": [
+        {
+          "task": "1.1 Прочитать документацию Expo SDK 58",
+          "status": "partial",
+          "note": "Факт чтения документации по коду подтвердить нельзя."
+        },
+        {
+          "task": "1.2 Вынести buildUrl",
+          "status": "done",
+          "note": "src/shared/api/url.ts; клиент контента импортирует общую функцию."
+        },
+        {
+          "task": "1.3 Добавить ключи словаря панели",
+          "status": "done",
+          "note": "src/shared/i18n/locales/ru.ts."
+        },
+        {
+          "task": "2.1 Создать валидацию форм",
+          "status": "done",
+          "note": "src/features/admin/validation.ts."
+        },
+        {
+          "task": "2.2 Добавить тесты валидации",
+          "status": "done",
+          "note": "src/features/admin/__tests__/validation.test.ts."
+        },
+        {
+          "task": "3.1 Создать типы панели",
+          "status": "done",
+          "note": "src/shared/admin/types.ts."
+        },
+        {
+          "task": "3.2 Создать интерфейс AdminApi",
+          "status": "done",
+          "note": "src/shared/admin/client.ts."
+        },
+        {
+          "task": "3.3 Реализовать HTTP-клиент",
+          "status": "done",
+          "note": "src/shared/admin/http.ts: credentials, обработка статусов, нормализация id."
+        },
+        {
+          "task": "3.4 Реализовать мок-хранилище",
+          "status": "done",
+          "note": "src/shared/admin/mock.ts: CRUD в памяти, исходные данные mockRu."
+        },
+        {
+          "task": "3.5 Добавить выбор клиента",
+          "status": "done",
+          "note": "src/shared/admin/index.ts: getAdminApi и isDemoMode."
+        },
+        {
+          "task": "3.6 Добавить тесты HTTP-клиента",
+          "status": "done",
+          "note": "src/shared/admin/__tests__/http.test.ts."
+        },
+        {
+          "task": "3.7 Добавить тесты мок-клиента",
+          "status": "done",
+          "note": "src/shared/admin/__tests__/mock.test.ts."
+        },
+        {
+          "task": "4.1 Реализовать провайдер сессии",
+          "status": "done",
+          "note": "session.tsx и sessionLogic.ts: доступ только после /auth/me с ADMIN; отказ вызывает logout; 401 данных сбрасывает состояние."
+        },
+        {
+          "task": "4.2 Исключить сохранение учётных данных",
+          "status": "done",
+          "note": "Сессия восстанавливается через getSession; записи в хранилища и консоль отсутствуют."
+        },
+        {
+          "task": "4.3 Подключить провайдер в admin layout",
+          "status": "done",
+          "note": "src/app/admin/_layout.tsx."
+        },
+        {
+          "task": "5.1 Создать AdminShell",
+          "status": "done",
+          "note": "AdminShell.tsx: градиент, шапка, выход, общая палитра."
+        },
+        {
+          "task": "5.2 Создать AdminField",
+          "status": "done",
+          "note": "AdminField.tsx используется формами категории, главы и входа."
+        },
+        {
+          "task": "5.3 Создать AdminGuard",
+          "status": "done",
+          "note": "AdminGuard.tsx защищает маршруты; на мобильных платформах содержимое не монтируется."
+        },
+        {
+          "task": "5.4 Создать экран входа",
+          "status": "partial",
+          "note": "Вход, блокировка кнопки и перенаправление реализованы; для denied отсутствует отдельное сообщение об отказе."
+        },
+        {
+          "task": "5.5 Создать список категорий",
+          "status": "done",
+          "note": "AdminCategoriesScreen.tsx: список, подтверждение удаления, состояния загрузки и ошибки; удаление применяет функциональное обновление."
+        },
+        {
+          "task": "5.6 Создать CategoryForm",
+          "status": "done",
+          "note": "CategoryForm.tsx: валидация перед запросом, сохранение введённых значений при ошибке."
+        },
+        {
+          "task": "5.7 Создать маршрут новой категории",
+          "status": "done",
+          "note": "src/app/admin/categories/new.tsx."
+        },
+        {
+          "task": "5.8 Создать экран категории",
+          "status": "done",
+          "note": "AdminCategoryScreen.tsx и маршрут [id].tsx; главы запрашиваются по categoryId."
+        },
+        {
+          "task": "5.9 Создать ChapterForm",
+          "status": "done",
+          "note": "ChapterForm.tsx: name, text, валидация и categoryId при создании."
+        },
+        {
+          "task": "5.10 Использовать словарь для текстов панели",
+          "status": "done",
+          "note": "Подписи и сообщения компонентов панели получаются через useT."
+        },
+        {
+          "task": "6.1 Реализовать loadHomeSections",
+          "status": "done",
+          "note": "categories.ts: GET /categories, фильтрация и сортировка; резерв непосредственно из MOCK_DATA без сети."
+        },
+        {
+          "task": "6.2 Перевести главный экран на категории",
+          "status": "done",
+          "note": "HomeMain.tsx использует loadHomeSections через useContent и локальные таблицы значков и маршрутов."
+        },
+        {
+          "task": "6.3 Добавить тесты категорий главного экрана",
+          "status": "partial",
+          "note": "categories.test.ts покрывает сортировку, неизвестные имена и резерв; отдельных сценариев с двумя известными категориями и null-ответом нет."
+        },
+        {
+          "task": "7.1 Прогнать Jest",
+          "status": "partial",
+          "note": "Проверяется отдельно по условиям ревью."
+        },
+        {
+          "task": "7.2 Проверить TypeScript, lint и зависимости",
+          "status": "partial",
+          "note": "Команды не запускались; отсутствие новых зависимостей невозможно подтвердить без базового коммита."
+        },
+        {
+          "task": "7.3 Проверить демо-режим в браузере",
+          "status": "missing",
+          "note": "По отчёту исполнителя браузерная проверка не выполнена из-за ошибки запуска веб-приложения."
+        },
+        {
+          "task": "7.4 Проверить перенаправления, плитки и выход в браузере",
+          "status": "missing",
+          "note": "По отчёту исполнителя браузерная проверка не выполнена; соответствующие обработчики присутствуют в коде."
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "gate0",
+      "at": "2026-12-09T02:33:09.938Z",
+      "decision": "approve",
+      "comment": "Где должна жить панель администратора? — Как обычно реализует компании. Что лучше в плане безопасности и удобства\nБэкенд-эндпоинты для категорий/глав пока не реализованы: POST/PATCH/DELETE категорий отвечают 501, сервис бросает Not implemented, контроллера глав нет, а в ChapterModel даже нет categoryId (хотя связь в CategoryModel объявлена с foreignKey 'categoryId'). Как поступать? — Backend пока не трогай. сделаю сам пока заглушки + мок данные\nНужна ли авторизация в панели? На бэкенде есть сессионный логин /api/auth/login, AuthGuard и RoleGuard с ролью ADMIN. — панель доступна только админу. Обычные юзуери не могут логинится\n«Стягивать данные с сервера» — это только панель или ещё и публичные экраны приложения? — пока подтягиваются только категории. Пока категории не заполнены. Пока ам пусто реализуй заглушку"
+    },
+    {
+      "gate": "gate1",
+      "at": "2026-12-09T03:13:03.365Z",
+      "decision": "approve"
+    },
+    {
+      "gate": "gate2",
+      "at": "2026-12-09T11:13:15.980Z",
+      "decision": "approve"
+    }
+  ],
+  "totals": {
+    "input": 1388583,
+    "output": 406114,
+    "cacheRead": 46904483,
+    "cacheWrite": 833620,
+    "costUsd": 16.2668691
+  },
+  "createdAt": "2026-12-09T02:12:05.846Z",
+  "updatedAt": "2026-12-09T11:13:17.116Z",
+  "baseChecks": [
+    {
+      "kind": "lint",
+      "command": "npx tsc --noEmit",
+      "passed": true,
+      "exitCode": 0,
+      "durationMs": 6751,
+      "output": "npm notice run al-adin@1.0.0 npx\nnpm notice run ^\"tsc^\" --noEmit"
+    }
+  ],
+  "clarify": {
+    "questions": [
+      {
+        "q": "Где должна жить панель администратора?",
+        "options": [
+          "Экраны внутри этого Expo-приложения — раздел /admin (веб-версия) с общим стилем проекта",
+          "Отдельное веб-приложение на React (Vite/Next) — вне этого репозитория",
+          "Нативные экраны в приложении (в т.ч. мобильные), без отдельного веб-раздела"
+        ],
+        "why": "От этого зависят маршруты, переиспользование компонентов и то, как работу проверять; в репозитории сейчас только мобильное приложение"
+      },
+      {
+        "q": "Бэкенд-эндпоинты для категорий/глав пока не реализованы: POST/PATCH/DELETE категорий отвечают 501, сервис бросает Not implemented, контроллера глав нет, а в ChapterModel даже нет categoryId (хотя связь в CategoryModel объявлена с foreignKey 'categoryId'). Как поступать?",
+        "options": [
+          "Правлю бэкенд в E:/Developments/backend-al-adin: CRUD категорий и глав, колонка categoryId, контроллер и сервисы",
+          "Только приложение: обращаюсь к предполагаемому контракту (/api/categories, /api/chapters) и показываю ошибку, если сервер отвечает 501",
+          "Приложение + заглушка: если API недоступен — панель работает на тех же mock-данных"
+        ],
+        "why": "Задача требует добавлять данные, а сейчас сохранять их на сервере некуда; решение определяет, останется ли правка только в репозитории приложения"
+      },
+      {
+        "q": "Нужна ли авторизация в панели? На бэкенде есть сессионный логин /api/auth/login, AuthGuard и RoleGuard с ролью ADMIN.",
+        "options": [
+          "Да: экран входа, сессионная cookie, доступ только для role=ADMIN",
+          "Нет: панель открывается сразу, без входа",
+          "Простейшее: поле токена/пароля в настройках приложения"
+        ],
+        "why": "Влияет на набор экранов (логин, проверка сессии, выход) и на то, шлём ли запросы с credentials"
+      },
+      {
+        "q": "«Стягивать данные с сервера» — это только панель или ещё и публичные экраны приложения?",
+        "options": [
+          "Всё приложение: главный экран и разделы (Иман, Ислам, Ихсан) берут категории и главы с сервера, панель — их CRUD",
+          "Только панель ходит на сервер, публичные экраны пока остаются на заглушке",
+          "Публичные экраны читают категории с сервера, а изменения из панели отправляются только на сервер"
+        ],
+        "why": "Сейчас HomeMain и разделы читают Section/Article из mock; от ответа зависит маппинг полей category→Section и chapter→подраздел/статья и объём правок"
+      }
+    ],
+    "answers": [
+      {
+        "q": "Где должна жить панель администратора?",
+        "a": "Как обычно реализует компании. Что лучше в плане безопасности и удобства"
+      },
+      {
+        "q": "Бэкенд-эндпоинты для категорий/глав пока не реализованы: POST/PATCH/DELETE категорий отвечают 501, сервис бросает Not implemented, контроллера глав нет, а в ChapterModel даже нет categoryId (хотя связь в CategoryModel объявлена с foreignKey 'categoryId'). Как поступать?",
+        "a": "Backend пока не трогай. сделаю сам пока заглушки + мок данные"
+      },
+      {
+        "q": "Нужна ли авторизация в панели? На бэкенде есть сессионный логин /api/auth/login, AuthGuard и RoleGuard с ролью ADMIN.",
+        "a": "панель доступна только админу. Обычные юзуери не могут логинится"
+      },
+      {
+        "q": "«Стягивать данные с сервера» — это только панель или ещё и публичные экраны приложения?",
+        "a": "пока подтягиваются только категории. Пока категории не заполнены. Пока ам пусто реализуй заглушку"
+      }
+    ]
+  },
+  "nextParts": true,
+  "titleFromPlan": true,
+  "executorSession": "4a5a6421-22e0-4740-9794-122481fe4b19",
+  "executorSessionAgent": "claude",
+  "visuals": [
+    {
+      "at": "2026-12-09T04:31:30.485Z",
+      "url": "http://localhost:54749",
+      "blocking": [
+        {
+          "file": "02-admin-error.png",
+          "line": null,
+          "message": "Всё приложение отдаёт 500 на любом адресе (/admin, /admin/login, /, /iman, /islam, /ihsan, даже на несуществующем маршруте) — вместо интерфейса экран «Server Error: Image.default.resolveAssetSource is not a function». Ошибка возникает при загрузке модуля MosqueHero.tsx (строка 18: Image.resolveAssetSource(...)) в SSR-бандле. Панель администратора открыть невозможно, ни один сценарий не проверяется."
+        }
+      ],
+      "notes": [
+        {
+          "file": "02-admin-error.png",
+          "line": null,
+          "message": "Причина не в коде задачи: MosqueHero.tsx и IslamIntroScreen.tsx не менялись (git diff против main по ним пустой), а та же ошибка воспроизводится на базовой ветке — dev-сервер основного чекаута на :8081 (ветка main, без /admin) тоже отдаёт 500 с тем же текстом. Похоже на несовместимость Image.resolveAssetSource с react-native-web 0.21.4 в web-сборке (в RNW у Image есть только getSize/prefetch/queryCache). Это блокирует и главный экран, и админку — стоит починить отдельно от этой задачи."
+        },
+        {
+          "file": "03-mobile-390-error.png",
+          "line": null,
+          "message": "На мобильной ширине 390px тот же экран ошибки — вёрстку панели проверить не удалось."
+        },
+        {
+          "file": null,
+          "line": null,
+          "message": "Данных [PF] не создавал: до формы входа в панель не дошёл, приложение не рендерится."
+        }
+      ],
+      "passed": [],
+      "shots": [
+        {
+          "file": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\visual\\fd33a56a-ccfa-4b67-a5d9-4b19415b3d35\\1\\01-admin-login-500.png",
+          "caption": "Экран /admin/login: Server Error 500, Image.default.resolveAssetSource is not a function"
+        },
+        {
+          "file": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\visual\\fd33a56a-ccfa-4b67-a5d9-4b19415b3d35\\1\\02-admin-error.png",
+          "caption": "/admin после перезагрузки с обходом кеша — та же ошибка, стек указывает на модуль MosqueHero"
+        },
+        {
+          "file": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\visual\\fd33a56a-ccfa-4b67-a5d9-4b19415b3d35\\1\\03-mobile-390-error.png",
+          "caption": "То же на ширине 390px"
+        }
+      ],
+      "command": "npx expo start --web --port 54749",
+      "serverOutput": "modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js (1 module)\nWeb Bundled 512ms node_modules\\expo-router\\entry.js (1 module)\nλ Bundled 7ms src\\app\\admin\\login.tsx (1 module)\nSSR streaming render error: TypeError: Image.default.resolveAssetSource is not a function\n    at C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:135549:37\n    at loadModuleImplementation (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:263:7)\n    at guardedLoadModule (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:169:14)\n    at metroRequire (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:89:75)\n    at C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:134756:21\n    at loadModuleImplementation (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:263:7)\n    at guardedLoadModule (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:169:14)\n    at metroRequire (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:89:75)\n    at C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:134704:41\n    at loadModuleImplementation (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:263:7)\n\nMetro error: Image.default.resolveAssetSource is not a function\n\nCall Stack\n  <unknown> (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:135549:37)\n  loadModuleImplementation (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:263:7)\n  guardedLoadModule (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:169:14)\n  metroRequire (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:89:75)\n  <unknown> (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:134756:21)\n  loadModuleImplementation (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:263:7)\n  guardedLoadModule (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:169:14)\n  metroRequire (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:89:75)\n  <unknown> (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:134704:41)\n  loadModuleImplementation (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:263:7)"
+    },
+    {
+      "at": "2026-12-09T11:06:30.549Z",
+      "url": "http://localhost:58071",
+      "blocking": [],
+      "notes": [
+        {
+          "file": "02-admin-500-desktop.png",
+          "line": null,
+          "message": "Нестабильное окружение: вся веб-сборка отдаёт HTTP 500 на рендере — главная, /islam-intro, /ihsan, /admin, /admin/login. Ошибка `Image.default.resolveAssetSource is not a function` из `src/features/home/components/MosqueHero.tsx:18` и `src/features/islam-intro/components/IslamIntroScreen.tsx:32` (вызывается на верхнем уровне модуля). Эти файлы задача не меняла и они побайтно совпадают с базовым коммитом 564b7b3 — тот же 500 был и в предыдущем визуальном прогоне (папка visual/.../1, 01-admin-login-500.png). Поэтому это не ошибка реализации панели, а сломанный запуск `expo start --web` (server output + отсутствующий resolveAssetSource у react-native-web 0.21.4).  Проверял: перезагрузка через `pw goto`, ожидание 20 с, повторные запросы curl — стабильно 500. Сделал 2 снимка на десктопе и мобильной ширине 390×844, все они — страница Server Error, интерфейс панели увидеть не удалось."
+        },
+        {
+          "file": "03-admin-500-mobile.png",
+          "line": null,
+          "message": "Панель администратора (вход, список категорий, создание/изменение/удаление, главы, валидация, демо-режим, 501) визуально не проверена по той же причине. Даты [PF] не создавал — интерфейс недоступен. Чтобы прогон состоялся, нужно починить рендер веб-сборки: убрать вызов `Image.resolveAssetSource(...)` на уровне модуля (использовать `require(...)` в пропсе или `expo-asset`) в MosqueHero/IslamIntroScreen — это блокирует все маршруты, не только админские."
+        }
+      ],
+      "passed": [
+        "`npx jest src/shared src/features` — 10 наборов, 65 тестов, все проходят",
+        "`npx tsc --noEmit` — проверка типов без ошибок"
+      ],
+      "shots": [
+        {
+          "file": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\visual\\fd33a56a-ccfa-4b67-a5d9-4b19415b3d35\\2\\01-home-server-error.png",
+          "caption": "Главная страница — Server Error, Image.default.resolveAssetSource is not a function"
+        },
+        {
+          "file": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\visual\\fd33a56a-ccfa-4b67-a5d9-4b19415b3d35\\2\\02-admin-500-desktop.png",
+          "caption": "/admin на десктопе 1440×900 — та же страница Server Error"
+        },
+        {
+          "file": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\visual\\fd33a56a-ccfa-4b67-a5d9-4b19415b3d35\\2\\03-admin-500-mobile.png",
+          "caption": "/admin на мобильной ширине 390×844 — та же страница Server Error"
+        }
+      ],
+      "unverified": "Нестабильное окружение: `expo start --web` отдаёт 500 на всех маршрутах (`Image.default.resolveAssetSource is not a function` на верхнем уровне MosqueHero.tsx:18 и IslamIntroScreen.tsx:32 — файлы не менялись задачей, тот же 500 в предыдущем визуальном прогоне), поэтому админ-панель в браузере показать и пройти сценарии нельзя. Нужно исправить импорт картинки, чтобы веб-сборка рендерилась. Тесты (6",
+      "command": "npx expo start --web --port 58071",
+      "serverOutput": "_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js (1 module)\nWeb Bundled 58ms node_modules\\expo-router\\entry.js (1 module)\nλ Bundled 4ms src\\app\\admin\\login.tsx (1 module)\nSSR streaming render error: TypeError: Image.default.resolveAssetSource is not a function\n    at C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:135549:37\n    at loadModuleImplementation (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:263:7)\n    at guardedLoadModule (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:169:14)\n    at metroRequire (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:89:75)\n    at C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:134756:21\n    at loadModuleImplementation (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:263:7)\n    at guardedLoadModule (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:169:14)\n    at metroRequire (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:89:75)\n    at C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:134704:41\n    at loadModuleImplementation (C:/Users/user/AppData/Roaming/PurpleFlow/data/worktrees/al-adin-nuzhno-sozdat-panel-administratora-v-f293/node_modules/expo/node_modules/@expo/cli/node_modules/@expo/router-server/node/render.js.bundle?platform=web&dev=true&hot=false&transform.engine=hermes&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp&resolver.environment=node&transform.environment=node&unstable_transformProfile=hermes-stable:263:7)\n\nMetro error: Image.default.resolveAssetSource is not a function\n\nCall Stack\n  <unknown> (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:135549:37)\n  loadModuleImplementation (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:263:7)\n  guardedLoadModule (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:169:14)\n  metroRequire (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:89:75)\n  <unknown> (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:134756:21)\n  loadModuleImplementation (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:263:7)\n  guardedLoadModule (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:169:14)\n  metroRequire (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:89:75)\n  <unknown> (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:134704:41)\n  loadModuleImplementation (node_modules\\expo\\node_modules\\@expo\\cli\\node_modules\\@expo\\router-server\\node\\render.js.bundle:263:7)"
+    }
+  ],
+  "changeSummary": {
+    "at": "2026-12-09T11:06:56.128Z",
+    "text": "**Что сделано**\n- Добавлен раздел `/admin` (только веб): вход по логину/паролю через серверную сессию, доступ открывается лишь при роли `ADMIN` из `/auth/me`, при 401 — редирект на форму входа. На iOS/Android панель вместо контента показывает «только для веба».\n- Список категорий, создание/редактирование/удаление с валидацией полей, внутри категории — список глав с добавлением/правкой/удалением. Удаление спрашивает подтверждение; ответы 501/404 показываются как «не реализовано», введённые данные при этом не теряются.\n- Если `EXPO_PUBLIC_API_URL` не задан, панель работает на мок-клиенте в памяти и помечает себя бейджем «демо»; иначе — HTTP-клиент с cookie-сессией и обработкой истечения сессии.\n- Главный экран приложения теперь берёт плитки разделов с сервера (`loadHomeSections`) вместо жёсткого фильтра по трём id.\n\n**Что затронуто**\nРоутинг `src/app/admin/*`, UI панели `src/features/admin/*` (экраны, формы, guard, валидация), клиентский слой `src/shared/admin/*`, `src/shared/api/categories.ts`, `HomeMain.tsx`, i18n и стили, тесты `src/shared/admin/__tests__` и `src/shared/api/__tests__`.\n\n**На что посмотреть**\n- `HomeMain.tsx`: фильтр `isSectionId` убран, а `SECTION_ROUTES` и `SECTION_ICONS` по-прежнему содержат только `iman`/`islam`/`ihsan`. Любая другая категория с сервера даст `undefined` в `router.push` и в `name` иконки — раньше такие разделы просто не отрисовывались.\n- Главы: `ChapterInput` шлёт `categoryId` и список запрашивается как `GET /chapters?categoryId=`, но в `ChapterModel` поля `categoryId` нет — контракт панели опережает бэкенд. Плюс в `AdminChapter` id/categoryId строковые, а в моделях числовые.\n- Удаление: флаг `deleting` один на весь список, поэтому при удалении одной строки спиннер показывается во всех остальных, а не только в удаляемой.",
+    "attempt": 1
+  },
+  "taskMap": {
+    "attempt": 1,
+    "groups": [
+      {
+        "title": "1. Подготовка и общие утилиты",
+        "files": [
+          "src/shared/api/url.ts",
+          "src/shared/api/http.ts",
+          "src/shared/i18n/locales/ru.ts"
+        ]
+      },
+      {
+        "title": "2. Валидация форм",
+        "files": [
+          "src/features/admin/validation.ts",
+          "src/features/admin/__tests__/validation.test.ts"
+        ]
+      },
+      {
+        "title": "3. Клиент панели",
+        "files": [
+          "src/shared/admin/types.ts",
+          "src/shared/admin/client.ts",
+          "src/shared/admin/http.ts",
+          "src/shared/admin/mock.ts",
+          "src/shared/admin/index.ts",
+          "src/shared/admin/__tests__/http.test.ts",
+          "src/shared/admin/__tests__/mock.test.ts"
+        ]
+      },
+      {
+        "title": "4. Сессия администратора",
+        "files": [
+          "src/shared/admin/session.tsx",
+          "src/shared/admin/sessionLogic.ts",
+          "src/shared/admin/unauthorized.ts",
+          "src/shared/admin/__tests__/session.test.ts",
+          "src/app/admin/_layout.tsx"
+        ]
+      },
+      {
+        "title": "5.1–5.5 Оболочка, вход и список категорий",
+        "files": [
+          "src/shared/styles/style.ts",
+          "src/features/admin/components/AdminShell.tsx",
+          "src/features/admin/components/AdminField.tsx",
+          "src/features/admin/components/AdminGuard.tsx",
+          "src/features/admin/components/AdminLoginScreen.tsx",
+          "src/features/admin/components/AdminCategoriesScreen.tsx",
+          "src/features/admin/components/useAdmin.ts",
+          "src/app/admin/login.tsx",
+          "src/app/admin/index.tsx"
+        ]
+      },
+      {
+        "title": "5.6–5.9 Формы категорий и глав",
+        "files": [
+          "src/features/admin/components/CategoryForm.tsx",
+          "src/features/admin/components/ChapterForm.tsx",
+          "src/features/admin/components/AdminCategoryScreen.tsx",
+          "src/features/admin/components/confirm.ts",
+          "src/app/admin/categories/new.tsx",
+          "src/app/admin/categories/[id].tsx"
+        ]
+      },
+      {
+        "title": "6. Категории на главном экране",
+        "files": [
+          "src/shared/api/categories.ts",
+          "src/shared/api/__tests__/categories.test.ts",
+          "src/shared/api/mock/index.ts",
+          "src/features/home/components/HomeMain.tsx"
+        ]
+      },
+      {
+        "title": "Вне плана",
+        "files": [
+          "src/shared/admin/useAdminResource.ts",
+          "src/shared/admin/__tests__/useAdminResource.test.ts"
+        ]
+      }
+    ]
+  },
+  "archivedPath": "C:\\Users\\user\\AppData\\Roaming\\PurpleFlow\\data\\worktrees\\al-adin-nuzhno-sozdat-panel-administratora-v-f293\\openspec\\changes\\archive\\2026-12-09-nuzhno-sozdat-panel-administratora-v-f293\\run.json",
+  "finishedAt": "2026-12-09T11:13:17.116Z"
+}

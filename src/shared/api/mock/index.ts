@@ -4,7 +4,7 @@ import type { Question } from '../types';
 import { mockRu, type MockData } from './ru';
 
 // Данные заглушки по языкам. Для нового языка добавить файл рядом с ru.ts.
-const MOCK_DATA: Record<Locale, MockData> = {
+export const MOCK_DATA: Record<Locale, MockData> = {
   ru: mockRu,
 };
 
