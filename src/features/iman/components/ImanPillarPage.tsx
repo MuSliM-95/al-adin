@@ -20,6 +20,7 @@ import type { Section } from '../../../shared/api';
 import { useT } from '../../../shared/i18n';
 import { getYouTubeId } from '../youtube';
 import ImanVideoPlayer from './ImanVideoPlayer';
+import { BackButton } from '@/shared/hooks/back-button';
 
 type Props = {
   pillar: Section;
@@ -199,7 +200,7 @@ export default function ImanPillarPage({
         {/* Навигация */}
         <View style={styles.navigation}>
           <Pressable
-            onPress={() => router.back()}
+            onPress={BackButton}
             hitSlop={12}
             style={styles.backButton}
           >

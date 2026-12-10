@@ -29,6 +29,7 @@ import { useComingSoon } from '@/shared/components/ComingSoonToast';
 import { MosqueIllustration } from '@/shared/hooks/image-hook';
 import { useT } from '@/shared/i18n';
 import { PANEL_COLORS as COLORS } from '@/shared/styles/style';
+import { BackButton } from '@/shared/hooks/back-button';
 
 // ---------------------------------------------
 // GOLD ORNAMENT
@@ -206,7 +207,7 @@ export default function IhsanScreen() {
 				{/* Верхняя навигация */}
 				<View style={styles.navigation}>
 					<Pressable
-						onPress={() => router.back()}
+						onPress={BackButton}
 						hitSlop={12}
 						style={styles.backButton}
 					>
@@ -219,10 +220,6 @@ export default function IhsanScreen() {
 
 					<View style={styles.navigationCenter}>
 						<GoldOrnament width={125} />
-
-						<Text style={styles.navigationTitle}>
-							{t('ihsan.title')}
-						</Text>
 					</View>
 
 					<View style={styles.navigationSpacer} />

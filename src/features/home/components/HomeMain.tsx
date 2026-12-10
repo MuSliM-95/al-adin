@@ -22,18 +22,8 @@ import { COLORS } from '../../../shared/styles/style';
 import CornerRow from './CornerRow';
 import GoldenDivider from './GoldenDivider';
 import MosqueHero from './MosqueHero';
+import { SECTION_ROUTES, SectionId } from '@/shared/constants/constants';
 
-
-
-
-// Маршруты экранов разделов. Разделы с другим id пока не показываем.
-const SECTION_ROUTES = {
-  iman: '/iman',
-  islam: '/islam',
-  ihsan: '/ihsan',
-} as const;
-
-type SectionId = keyof typeof SECTION_ROUTES;
 
 function isSectionId(id: string): id is SectionId {
   return id in SECTION_ROUTES;

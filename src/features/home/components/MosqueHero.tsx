@@ -1,6 +1,6 @@
 
 import { useId } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, {
 	ClipPath,
 	Defs,
@@ -9,15 +9,16 @@ import Svg, {
 } from 'react-native-svg';
 
 import { COLORS } from '../../../shared/styles/style';
+import { Asset } from 'expo-asset';
 
 type MosqueHeroProps = {
 	width: number;
 	height?: number;
 };
 
-const mosqueImage = Image.resolveAssetSource(
+const mosqueImage = () => Asset.fromModule(
 	require('../../../../assets/images/prophet-mosque.jpg')
-);
+).uri;
 
 export default function MosqueHero({
 	width,
@@ -62,7 +63,7 @@ export default function MosqueHero({
 				</Defs>
 
 				<SvgImage
-					href={{ uri: mosqueImage?.uri ?? '' }}
+					href={{ uri: mosqueImage() }}
 					x={0}
 					y={0}
 					width={width}

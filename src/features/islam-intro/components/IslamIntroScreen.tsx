@@ -1,7 +1,6 @@
 
 import React from 'react';
 import {
-	Image,
 	Pressable,
 	ScrollView,
 	StatusBar,
@@ -18,6 +17,7 @@ import { useContent } from '@/shared/api/useContent';
 import ContentState from '@/shared/components/ContentState';
 import { useT } from '@/shared/i18n';
 import { INTRO_COLORS as COLORS } from '@/shared/styles/style';
+import { Asset } from 'expo-asset';
 
 import Svg, {
 	Circle,
@@ -27,27 +27,22 @@ import Svg, {
 	Image as SvgImage,
 	Path,
 } from 'react-native-svg';
+import { SECTION_ROUTES, SectionId } from '@/shared/constants/constants';
+import { BackButton } from '@/shared/hooks/back-button';
 
 // Используем фотографию мечети из главной страницы.
-const mosqueImage = Image.resolveAssetSource(
+const mosqueImage = () => Asset.fromModule(
 	require('../../../../assets/images/prophet-mosque.jpg')
-);
+).uri;
 
 // Значки разделов на этом экране (отличаются от значков главной).
 const SECTION_ICONS = {
 	iman: 'mosque',
-	islam: 'mosque-outline',
+	islam: 'cube',
 	ihsan: 'heart',
 } as const;
 
-// Маршруты экранов разделов. Разделы с другим id пока не показываем.
-const SECTION_ROUTES = {
-	iman: '/iman',
-	islam: '/islam',
-	ihsan: '/ihsan',
-} as const;
 
-type SectionId = keyof typeof SECTION_ROUTES;
 
 function isSectionId(id: string): id is SectionId {
 	return id in SECTION_ROUTES;
@@ -130,7 +125,7 @@ function MosqueArch({
 			</Defs>
 
 			<SvgImage
-				href={{ uri: mosqueImage?.uri }}
+				href={{ uri: mosqueImage() }}
 				x={0}
 				y={0}
 				width={width}
@@ -203,7 +198,7 @@ export default function IslamIntroScreen() {
 				{/* Верхняя навигация */}
 				<View style={styles.navigation}>
 					<Pressable
-						onPress={() => router.back()}
+						onPress={BackButton}
 						style={styles.backButton}
 						hitSlop={12}
 					>
@@ -216,9 +211,6 @@ export default function IslamIntroScreen() {
 
 					<View style={styles.navigationCenter}>
 						<GoldOrnament width={115} />
-						<Text style={styles.navigationTitle}>
-							{t('intro.title')}
-						</Text>
 					</View>
 
 					<View style={styles.navigationSpacer} />

@@ -23,6 +23,7 @@ export default function ImanPillarScreen() {
         api.getArticle(id ?? '', lang),
         api.getVideos(id ?? '', lang),
       ]);
+      
       return { pillar, pillars, article, videos };
     },
     [id]

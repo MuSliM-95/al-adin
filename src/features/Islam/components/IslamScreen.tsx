@@ -1,7 +1,6 @@
 
 import React from 'react';
 import {
-	Image,
 	Pressable,
 	ScrollView,
 	StatusBar,
@@ -11,8 +10,7 @@ import {
 } from 'react-native';
 
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Svg, { Circle, G, Path } from 'react-native-svg';
@@ -22,6 +20,7 @@ import { useComingSoon } from '@/shared/components/ComingSoonToast';
 import { MosqueIllustration } from '@/shared/hooks/image-hook';
 import { useT } from '@/shared/i18n';
 import { PANEL_COLORS as COLORS } from '@/shared/styles/style';
+import { BackButton } from '@/shared/hooks/back-button';
 
 
 // Золотой орнамент
@@ -113,7 +112,6 @@ function PillarRow({
 }
 
 export default function IslamScreen() {
-	const router = useRouter();
 	const insets = useSafeAreaInsets();
 	const t = useT();
 	const showComingSoon = useComingSoon();
@@ -154,7 +152,7 @@ export default function IslamScreen() {
 				{/* Навигация */}
 				<View style={styles.navigation}>
 					<Pressable
-						onPress={() => router.back()}
+						onPress={BackButton}
 						hitSlop={12}
 						style={styles.backButton}
 					>
@@ -167,10 +165,6 @@ export default function IslamScreen() {
 
 					<View style={styles.navigationCenter}>
 						<GoldOrnament width={125} />
-
-						<Text style={styles.navigationTitle}>
-							{t('islam.title')}
-						</Text>
 					</View>
 
 					<View style={styles.navigationSpacer} />
