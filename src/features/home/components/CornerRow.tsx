@@ -39,17 +39,6 @@ function GoldenCorner({
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {/* Тонкая угловая линия */}
-        {/* <Path
-          d="
-            M1 135
-            V35
-            Q1 1 35 1
-            H135
-          "
-          strokeWidth={1.1}
-        /> */}
-
         {/* Плавная ажурная ветвь */}
         <Path
           d="

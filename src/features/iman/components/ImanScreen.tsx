@@ -24,6 +24,7 @@ import Svg, {
 	G,
 	Path,
 } from 'react-native-svg';
+import { BackButton } from '@/shared/hooks/back-button';
 
 
 // --------------------------------------------------
@@ -170,29 +171,24 @@ export default function ImanScreen() {
 					},
 				]}
 			>
+
 				{/* Верхняя навигация */}
 				<View style={styles.navigation}>
 					<Pressable
-						onPress={() => router.back()}
+						onPress={BackButton}
 						hitSlop={12}
 						style={styles.backButton}
 					>
 						<Ionicons
 							name="chevron-back"
 							size={27}
-							color={COLORS.cream}
+							color={COLORS.gold}
 						/>
 					</Pressable>
 
 					<View style={styles.navigationCenter}>
 						<GoldOrnament width={125} />
-
-						<Text style={styles.navigationTitle}>
-							{t('iman.title')}
-						</Text>
 					</View>
-
-					<View style={styles.navigationSpacer} />
 				</View>
 
 				{/* Основная панель */}
@@ -546,4 +542,5 @@ const styles = StyleSheet.create({
 		width: '100%',
 		height: '100%',
 	},
+
 });

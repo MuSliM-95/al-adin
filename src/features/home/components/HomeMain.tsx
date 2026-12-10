@@ -23,17 +23,11 @@ import { COLORS } from '../../../shared/styles/style';
 import CornerRow from './CornerRow';
 import GoldenDivider from './GoldenDivider';
 import MosqueHero from './MosqueHero';
-
-
+import { SECTION_ROUTES } from '@/shared/constants/constants';
 
 
 // Маршруты экранов разделов и их значки. Сами плитки приходят из
 // loadHomeSections(): порядок и подписи задаются категориями с сервера.
-const SECTION_ROUTES = {
-  iman: '/iman',
-  islam: '/islam',
-  ihsan: '/ihsan',
-} as const;
 
 const SECTION_ICONS = {
   iman: 'mosque',
