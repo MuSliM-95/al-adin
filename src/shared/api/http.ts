@@ -1,17 +1,7 @@
 import type { Locale } from '../i18n';
 import { ApiError, type ContentApi } from './client';
 import type { Faq, Question, Section, Video } from './types';
-
-type Query = Record<string, string | undefined>;
-
-function buildUrl(baseUrl: string, path: string, query: Query): string {
-  const params = Object.entries(query)
-    .filter((entry): entry is [string, string] => entry[1] !== undefined)
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
-    .join('&');
-  const base = baseUrl.replace(/\/+$/, '');
-  return params ? `${base}${path}?${params}` : `${base}${path}`;
-}
+import { buildUrl, type Query } from './url';
 
 // Реализация ContentApi поверх fetch. Любая ошибка сети или ответ не 2xx — ApiError.
 export function createHttpApi(baseUrl: string): ContentApi {

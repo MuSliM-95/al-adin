@@ -12,6 +12,9 @@ export const COLORS = {
   darkText: '#102F25',
   secondaryText: '#59675C',
   questionBackground: '#0F4D48',
+  // Ошибки и опасные действия (панель администратора).
+  danger: '#A33B2E',
+  dangerLight: '#F3DEDA',
 };
 
 // Палитра экранов «Ислам» и «Ихсан» (значения перенесены без изменений).

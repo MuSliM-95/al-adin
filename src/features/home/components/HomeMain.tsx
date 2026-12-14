@@ -14,6 +14,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { loadHomeSections } from '@/shared/api/categories';
 import { useContent } from '@/shared/api/useContent';
 import ContentState from '@/shared/components/ContentState';
 import { useT } from '@/shared/i18n';
@@ -22,12 +23,17 @@ import { COLORS } from '../../../shared/styles/style';
 import CornerRow from './CornerRow';
 import GoldenDivider from './GoldenDivider';
 import MosqueHero from './MosqueHero';
-import { SECTION_ROUTES, SectionId } from '@/shared/constants/constants';
+import { SECTION_ROUTES } from '@/shared/constants/constants';
 
 
-function isSectionId(id: string): id is SectionId {
-  return id in SECTION_ROUTES;
-}
+// Маршруты экранов разделов и их значки. Сами плитки приходят из
+// loadHomeSections(): порядок и подписи задаются категориями с сервера.
+
+const SECTION_ICONS = {
+  iman: 'mosque',
+  islam: 'cube',
+  ihsan: 'heart',
+} as const;
 
 type MaterialIconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -45,7 +51,7 @@ export default function HomeMain() {
 
   const t = useT();
   const { data: sections, loading, error, reload } = useContent(
-    (api, lang) => api.getSections(null, lang),
+    (api, lang) => loadHomeSections(api, lang),
     []
   );
 
@@ -153,32 +159,30 @@ export default function HomeMain() {
         {/* Иман / Ислам / Ихсан */}
         <View style={styles.sections}>
           {sections ? (
-            sections
-              .filter((section) => isSectionId(section.id))
-              .map((section) => (
-                <Pressable
-                  key={section.id}
-                  onPress={() => router.push(SECTION_ROUTES[section.id as SectionId])}
-                  style={({ pressed }) => [
-                    styles.sectionCard,
-                    pressed && styles.pressed,
-                  ]}
-                >
-                  <MaterialCommunityIcons
-                    name={(section.icon ?? 'mosque') as MaterialIconName}
-                    size={37}
-                    color={COLORS.darkText}
-                  />
+            sections.map((section) => (
+              <Pressable
+                key={section.id}
+                onPress={() => router.push(SECTION_ROUTES[section.id])}
+                style={({ pressed }) => [
+                  styles.sectionCard,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <MaterialCommunityIcons
+                  name={SECTION_ICONS[section.id] as MaterialIconName}
+                  size={37}
+                  color={COLORS.darkText}
+                />
 
-                  <Text style={styles.sectionTitle}>
-                    {section.title}
-                  </Text>
+                <Text style={styles.sectionTitle}>
+                  {section.title}
+                </Text>
 
-                  <Text style={styles.sectionSubtitle}>
-                    {section.subtitle}
-                  </Text>
-                </Pressable>
-              ))
+                <Text style={styles.sectionSubtitle}>
+                  {section.subtitle}
+                </Text>
+              </Pressable>
+            ))
           ) : (
             <ContentState
               loading={loading}
